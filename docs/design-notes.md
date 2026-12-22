@@ -8,6 +8,8 @@ Causality is a cooperative causal-investigation tabletop role-playing game for *
 
 In the fiction, **time does not exist**: we perceive a coherent succession of causes. Each event follows from those before it; the System can unwind this sequence and replay it. The visual analogy is reversible flow in a viscous fluid.
 
+In the fictional cosmology, wave-like information gave rise to causality: its propagation from one state to the next creates an implication between a cause and its resulting state. The Original Singularity gave rise to multiple universes. The continuously expanding void separating them prevents any known exchange of information, unless evidence to the contrary is discovered. See [Universe and System](./universe-and-system.md#the-original-singularity-and-the-birth-of-causality).
+
 The **System** combines the capabilities of a quantum computer with the mass and energy properties of a micro black hole. It results from the fictional application of the **general causality theorem**, which replaces the temporal component in the unification of quantum mechanics and spacetime.
 
 It opens the **Causality Gate**, centered on the **Main Timeline**. The Gate is the opening; the **Time Flow** is the accessible causal structure. **Branch** is the short name for **Branched Timeline**. Investigators modify causal chains in a Branch, then attempt a **Merge** onto the Main Timeline to return to the **Now**.
