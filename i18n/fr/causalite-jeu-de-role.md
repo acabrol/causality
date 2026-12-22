@@ -10,6 +10,8 @@ Le postulat de l’univers est le suivant :
 
 Le présent est l’état observable produit par ces causalités. Leur enchaînement peut être déroulé à l’inverse, à l’image d’un écoulement réversible dans un fluide visqueux, puis réexécuté à partir d’un état antérieur.
 
+Dans la cosmologie fictionnelle, l’information ondulatoire a engendré la causalité : sa propagation d’un état au suivant crée une relation d’implication entre une cause et l’état qui en résulte. La singularité originelle a donné naissance à plusieurs univers. Le vide en expansion continue et grandissante qui les sépare empêche tout échange d’information connu, jusqu’à preuve du contraire. Voir [Univers et System](./univers-et-system.md#la-singularité-originelle-et-la-naissance-de-la-causalité) pour le socle cosmologique et la distinction entre univers et Branched Timelines.
+
 Les personnages sont des **enquêteurs causaux**, les **Investigators**. Ils utilisent **le System**, capable d’ouvrir la **Causality Gate**, une fenêtre de probabilité centrée sur la **Main Timeline**. Le **Time Flow** est la structure causale accessible par cette ouverture. Plusieurs états possibles y coexistent, chacun issu d’un enchaînement causal différent.
 
 Les enquêteurs peuvent alors :
