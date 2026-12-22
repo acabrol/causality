@@ -8,6 +8,20 @@ Les joueurs incarnent des enquêteurs causaux, les **Investigators**. Ils utilis
 
 Ce document fixe le socle fictionnel du jeu. Le théorème de causalité générale, son application scientifique et la technologie décrite ci-dessous appartiennent à cet univers.
 
+## La singularité originelle et la naissance de la causalité
+
+À l’origine du multivers se trouve la **singularité originelle (Original Singularity)**. L’information ondulatoire a engendré la causalité : la propagation de l’information d’un état au suivant crée une relation d’implication entre une cause et l’état qu’elle produit. Chaque état résultant peut à son tour devenir le point de départ de nouvelles conséquences causales.
+
+```text
+État A → propagation de l’information ondulatoire → État B
+```
+
+Cet enchaînement est causal, et non temporel. Le temps n’est pas une dimension indépendante qui commande la transition ; l’ordre des états découle des relations d’implication véhiculées par l’information.
+
+La singularité originelle a donné naissance à plusieurs univers. Ils partagent cette origine primordiale, mais le vide qui les sépare est en expansion continue et grandissante. En conséquence, aucun échange d’information entre ces univers n’est connu, **jusqu’à preuve du contraire**. Cet isolement informationnel est le postulat cosmologique actuel du récit, et non la preuve qu’un contact serait impossible.
+
+Un univers issu de la singularité originelle est distinct d’une **Branched Timeline**, qui est une exécution causale alternative explorée par le System au sein d’un univers existant. L’existence de plusieurs univers ne suffit pas à établir un moyen de les traverser et ne modifie pas les règles du jeu.
+
 ## Le temps n’existe pas
 
 > **Le temps n’existe pas. Nous percevons l’enchaînement des causalités : une suite cohérente d’événements, chacun étant la conséquence des précédents.**
