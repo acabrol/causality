@@ -18,6 +18,8 @@ The setting is based on one rule:
 
 The present is the observable state produced by these causes. Their sequence can be unwound, like reversible flow in a viscous fluid, then replayed from an earlier state.
 
+In the fictional cosmology, wave-like information gave rise to causality: its propagation from one state to the next creates an implication between a cause and its resulting state. The Original Singularity gave rise to multiple universes. The continuously expanding void separating them prevents any known exchange of information, unless evidence to the contrary is discovered. See [Universe and System](./universe-and-system.md#the-original-singularity-and-the-birth-of-causality) for the cosmological foundation and the distinction between universes and Branched Timelines.
+
 The characters are causal investigators, the **Investigators**. They use **the System** to open the **Causality Gate**, a probability window centered on the **Main Timeline**. The **Time Flow** is the causal structure accessible through this opening. Several possible states coexist there, each produced by a different causal chain.
 
 Inside the Time Flow, every possible state of the universe on a given Time Unit is superposed. A Branched Timeline uses one possible state on that Time Unit, then lets an Investigator modify the evolution of causality from there.
