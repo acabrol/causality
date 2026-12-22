@@ -8,6 +8,20 @@ Players portray causal investigators, the **Investigators**. They use **the Syst
 
 This document defines the game's fictional foundation. The general causality theorem, its scientific applications, and the technology described below belong to this setting.
 
+## The Original Singularity and the Birth of Causality
+
+At the origin of the multiverse lies the **Original Singularity**. Wave-like information gave rise to causality: the propagation of information from one state to the next creates a relationship of implication between a cause and the state it produces. Each resulting state, in turn, can become the basis of further causal consequences.
+
+```text
+State A -> propagation of wave-like information -> State B
+```
+
+This succession is causal, not temporal. Time is not an independent dimension driving the transition; the order of states follows from the relationships of implication carried by information.
+
+The Original Singularity gave rise to multiple universes. They share this primordial origin, but the void separating them continues to expand and grow. As a result, no exchange of information between these universes is known to occur, **unless evidence to the contrary is discovered**. This informational isolation is the current cosmological premise of the setting, not proof that contact is impossible.
+
+A universe born of the Original Singularity is distinct from a **Branched Timeline**, which is an alternate causal execution explored by the System within an existing universe. The existence of multiple universes does not, by itself, establish a means of crossing between them or change the game's rules.
+
 ## Time Does Not Exist
 
 > **Time does not exist. We perceive chains of causality: a coherent sequence of events, each a consequence of those before it.**
