@@ -8,6 +8,8 @@ Causality est un jeu de rôle coopératif d’enquête causale pour **2 à 5 jou
 
 Dans la fiction, **le temps n’existe pas** : nous percevons la succession cohérente des causalités. Chaque événement découle des précédents ; le System permet de dérouler cet enchaînement à l’inverse puis de le réexécuter. L’analogie visuelle retenue est celle d’un écoulement réversible dans un fluide visqueux.
 
+Dans la cosmologie fictionnelle, l’information ondulatoire a engendré la causalité : sa propagation d’un état au suivant crée une relation d’implication entre une cause et l’état qui en résulte. La singularité originelle a donné naissance à plusieurs univers. Le vide en expansion continue et grandissante qui les sépare empêche tout échange d’information connu, jusqu’à preuve du contraire. Voir [Univers et System](./univers-et-system.md#la-singularité-originelle-et-la-naissance-de-la-causalité).
+
 Le **System** associe les capacités d’un ordinateur quantique aux propriétés de masse et d’énergie d’un micro-trou noir. Il résulte de l’application fictionnelle du **théorème de causalité générale**, qui remplace la composante temporelle dans l’unification de la mécanique quantique et de l’espace-temps.
 
 Il ouvre la **Causality Gate**, centrée sur la **Main Timeline**. La Gate est l’ouverture ; le **Time Flow** est la structure causale accessible. **Branch** est le nom court de **Branched Timeline**. Les Investigators modifient les chaînes causales dans une Branch, puis tentent un **Merge** sur la Main Timeline pour revenir dans le **Now**.
