@@ -6,6 +6,8 @@
 
 In this setting, **time does not exist**: we perceive coherent chains of causality, each event a consequence of those before it. A chain can be unwound, like reversible flow in a viscous fluid.
 
+In the fictional cosmology, wave-like information gave rise to causality: its propagation from one state to the next creates an implication between a cause and its resulting state. The Original Singularity gave rise to multiple universes. The continuously expanding void separating them prevents any known exchange of information, unless evidence to the contrary is discovered.
+
 Players portray causal investigators, the **Investigators**, who use **the System**. This complex scientific device combines a quantum computer with the mass and energy properties of a micro black hole. In the fiction, it results from research that unified quantum mechanics and spacetime by replacing the temporal component with the **general causality theorem**.
 
 The System opens the **Causality Gate**, centered on the **Main Timeline**. Investigators rerun past causes within **Branches**, also called **Branched Timelines**, act there, and attempt a **Merge** onto the Main Timeline to return to the **Now**. The **Time Flow** is the causal structure accessible through the Gate.
