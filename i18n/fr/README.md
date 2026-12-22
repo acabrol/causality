@@ -6,6 +6,8 @@
 
 Dans cet univers, **le temps n’existe pas** : nous percevons l’enchaînement cohérent des causalités, chaque événement étant la conséquence des précédents. Cet enchaînement peut être déroulé à l’inverse, à l’image d’un écoulement réversible dans un fluide visqueux.
 
+Dans la cosmologie fictionnelle, l’information ondulatoire a engendré la causalité : sa propagation d’un état au suivant crée une relation d’implication entre une cause et l’état qui en résulte. La singularité originelle a donné naissance à plusieurs univers. Le vide en expansion continue et grandissante qui les sépare empêche tout échange d’information connu, jusqu’à preuve du contraire.
+
 Les joueurs incarnent des enquêteurs causaux, les **Investigators**, utilisant **le System**. Ce dispositif scientifique complexe associe un ordinateur quantique aux propriétés de masse et d’énergie d’un micro-trou noir. Dans la fiction, il résulte de recherches ayant unifié la mécanique quantique et l’espace-temps en substituant à la composante temporelle le **théorème de causalité générale**.
 
 Le System ouvre la **Causality Gate**, centrée sur la **Main Timeline**. Les enquêteurs réexécutent les causes passées dans des **Branch**, aussi appelées **Branched Timelines**, y agissent puis tentent un **Merge** sur la Main Timeline pour revenir dans le **Now**. Le **Time Flow** désigne la structure causale accessible par la Gate.
