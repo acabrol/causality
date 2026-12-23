@@ -185,3 +185,37 @@ There is no attack roll. Roll only damage.
 Subtract damage from Health.
 
 At 0 Health, the target leaves the scene. The exact consequence depends on the weapon and fiction: unconsciousness, serious injury, dying, or death.
+
+## Shared engine evolution — design proposal (December 23, 2026)
+
+These notes prepare an experimental common-rules module. They do not replace the current rules or Quickstart rules until validated through playtesting.
+
+### Generic character sheet
+
+Four common characteristics, one universe-specific skill and two tracks:
+
+| Element | Definition |
+|---|---|
+| Perception | Receive sensory or intuitive impressions; project an impression, aura or presence. |
+| Dexterity | Agility, coordination and precision. |
+| Constitution | Strength and resilience; produce or absorb impact. |
+| Intelligence | Reasoning, understanding and knowledge. |
+| Universe Skill | Setting-specific ability domain, defined by its module. |
+| Health | Current and maximum Health. Current shared starting value: 10. |
+| Mental Load | Current Mental Load and breakdown threshold. Current shared starting values: 0 and 100. |
+
+Characteristics are used in **Sensor** mode (receive or resist) and **Effector** mode (produce an effect). They may modify rolls; specific abilities may affect Health, Mental Load, characteristics and game conditions, on oneself or a target. Rewind Dice remain the causality-specific resource.
+
+Unlocked abilities may increase maximum Health, improve characteristics or abilities, or raise the mental breakdown threshold. Universe-specific abilities can also generate Mental Load: for example, maintaining multiple fictional entities or systems represents a mental cost. Mental breakdown is a game convention, not a clinical diagnosis.
+
+### Player-character agency invariant
+
+**A player can never take control of another player's character.** Abilities may apply damage, conditions, bonuses, penalties or constraints defined by the rules, but the player retains their character's decisions. This invariant applies to all modules, including collective abilities and crossovers.
+
+### Integration and validation
+
+- Preserve the existing Rewind Dice, Time Flow and Merge; do not change causal resolution without justification and testing.
+- Reconcile ordinary D20 tests with existing percentile-d10 resolution and Mental Load. Compare probabilities and retain Mental Load's function; do not impose an unvalidated conversion.
+- Review current fast combat (fictionally accepted attack, damage roll only) and the Sensor/Effector relationship, prioritizing speed.
+- Design a universal sheet with permanent modifiers precomputed at character creation; universe modules supply their own abilities. Preserve a simple Quickstart experience.
+- Normalize bonuses, penalties, costs and thresholds after inventorying the modules. Measure resolution time, meaningful decisions, player and GM workload, balance and accessibility through playtesting.
