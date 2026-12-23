@@ -185,3 +185,37 @@ Il n'y a donc pas de jet pour toucher. Seuls les degats sont lances.
 Les degats sont soustraits aux points de vie.
 
 A 0 point de vie, la cible sort de la scene. La consequence exacte depend de l'arme et de la fiction : inconscience, blessure grave, agonie ou mort.
+
+## Évolution du moteur commun — proposition de conception (23 décembre 2026)
+
+Ces notes préparent un module expérimental de règles communes. Elles ne remplacent pas les règles actuelles, ni celles du Quickstart, avant validation par playtest.
+
+### Fiche générique
+
+Quatre caractéristiques communes, une compétence spécifique à l'univers et deux jauges :
+
+| Élément | Définition |
+|---|---|
+| Perception (Perception) | Recevoir des impressions sensorielles ou intuitives ; projeter une impression, une aura ou une présence. |
+| Dextérité (Dexterity) | Agilité, coordination et précision. |
+| Constitution (Constitution) | Force et résistance ; produire ou absorber un impact. |
+| Intelligence (Intelligence) | Raisonnement, compréhension et connaissances. |
+| Compétence d'univers (Universe Skill) | Domaine de capacité propre à l'univers, défini par son module. |
+| Health | Vie actuelle et maximale. Valeur initiale commune actuelle : 10. |
+| Mental Load | Charge mentale actuelle et seuil de rupture. Valeurs initiales communes actuelles : 0 et 100. |
+
+Les caractéristiques s'utilisent en mode **Capteur (Sensor)**, recevoir ou résister, et **Effecteur (Effector)**, produire un effet. Elles peuvent modifier des jets ; les capacités spécifiques peuvent agir sur Health, Mental Load, les caractéristiques et les états de jeu, sur soi-même ou une cible. Les Rewind Dice demeurent la ressource propre à la causalité.
+
+Les compétences débloquées peuvent augmenter Health maximale, améliorer les caractéristiques/capacités, ou repousser le seuil de rupture mentale. Un effet propre à un univers peut aussi générer de la Mental Load : par exemple, le maintien de plusieurs entités ou systèmes fictionnels représente un coût mental. La rupture mentale est une convention de jeu, non un diagnostic clinique.
+
+### Invariant de contrôle du personnage
+
+**À aucun moment un joueur ne peut contrôler le personnage d'un autre joueur.** Les capacités peuvent appliquer des dégâts, états, bonus, malus ou contraintes définies par les règles, mais le joueur conserve les décisions de son personnage. Cet invariant s'applique à tous les modules, y compris les capacités collectives et les crossovers.
+
+### Intégration et validation
+
+- Conserver les Rewind Dice, le Time Flow et le Merge existants ; ne pas modifier la résolution causale sans justification et tests.
+- Harmoniser les tests ordinaires D20 et la résolution actuelle au d10 de pourcentage avec Mental Load. Comparer les probabilités et maintenir la fonction de la charge mentale ; ne pas imposer une conversion non validée.
+- Vérifier le combat rapide actuel (attaque acceptée par la fiction, jet de dégâts uniquement) et le rôle de Capteur/Effecteur, en privilégiant la rapidité.
+- Prévoir une fiche universelle utilisant les modificateurs permanents pré-calculés à la création ; le module d'univers fournit les capacités particulières. Préserver une expérience Quickstart simple.
+- Normaliser les bonus, malus, coûts et seuils après inventaire des modules. Mesurer temps de résolution, décisions utiles, charge des joueurs et du MJ, équilibre et accessibilité par playtest.
