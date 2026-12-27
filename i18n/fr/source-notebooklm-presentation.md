@@ -195,8 +195,8 @@ Rewind Percentage = résultat du dé / distance depuis le Now × 100
 | Résultat décrit par les règles | Effet |
 |---|---|
 | 80 % ou plus | Réussite critique : ouverture réussie. |
-| 50 à 79 % | Réussite partielle : ouverture avec conséquence négative. |
-| 21 à 49 % | Échec partiel : aucune branche stable, mais un gain d’enquête mineur. |
+| 50% ≤ Rewind Percentage < 80% | Réussite partielle : ouverture avec conséquence négative. |
+| 20% < Rewind Percentage < 50% | Échec partiel : aucune branche stable, mais un gain d’enquête mineur. |
 | 20 % ou moins | Échec critique : aucune branche stable et aucun gain mineur. |
 
 Les résultats peuvent dépasser 100 %. Exemple repris du guide de démarrage : viser TU14 avec un d12 et obtenir 9 donne environ 64 %, donc une ouverture avec conséquence. Ces pourcentages sont des **scores d’ouverture**, pas directement la probabilité de réussite d’un dé.
