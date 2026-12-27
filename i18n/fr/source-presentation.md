@@ -9,7 +9,7 @@
 Ce document rassemble la matière pour un teaser, une présentation, un dossier d'édition ou un échange avec des investisseurs autour de **Causality**. Il associe des textes réutilisables, une fiche factuelle du projet et des pistes commerciales proposées. Le mot « éditeur » désigne ici un partenaire d'édition de jeux sur table.
 
 - **Préparation :** 27 octobre 2026, à partir de la documentation disponible dans le dépôt à cette date.
-- **Langue canonique :** anglais. [Source anglaise](../../docs/presentation-source.md).
+- **Langue de référence :** français. L’anglais reste la langue principale de diffusion. [Traduction anglaise](../../docs/presentation-source.md).
 - **Documenté :** appuyé par les sources du projet citées ; cela ne constitue pas un audit indépendant.
 - **Proposé :** piste de positionnement, de produit ou de présentation à discuter, sans engagement de production.
 - **À compléter :** information que le créateur doit fournir avant d'utiliser l'affirmation correspondante dans une présentation externe.
@@ -62,7 +62,7 @@ Le présent est une preuve. Derrière lui se cache une chaîne de causes que per
 | Développement | Projet de règles et matériel disponibles pour poursuivre les playtests ; plusieurs questions d'équilibrage restent ouvertes. |
 | Scénarios disponibles | Cinq préparations de scénario pour le Game Master. |
 | Test à table consigné | [Glass Fever Protocol](scenarios/protocole-fievre-de-verre-preparation-mj.md), mode starter : 2 joueurs, environ 4 heures, sans Time Offender actif. |
-| Langues | Documentation canonique anglaise et documents correspondants en français. |
+| Langues | Documentation française de référence et traductions publiques anglaises. |
 | Licence du dépôt | CC0 1.0 Universal, selon la licence et le guide de contribution du dépôt. |
 | Préparation commerciale | Date de sortie, spécifications de production, prix, budget, équipe et résultats commerciaux à compléter. |
 
