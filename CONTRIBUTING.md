@@ -34,15 +34,15 @@ Fix typos, clarify rules, improve examples, or add diagrams.
 
 ## Language and Terminology
 
-- The **canonical language** is English. All files under `/docs/` are the authoritative versions.
-- The **original design language** is French. Files under `/i18n/fr/` are maintained alongside the English versions.
+- The **primary publication language** is English. Files under `/docs/` are the public English translations.
+- The **authoritative design language** is French. Files under `/i18n/fr/` take precedence if there is any difference in meaning or rules.
 - **Game terms** stay in English in every language: Main Timeline, Branched Timeline, Time Flow, Now, Time Unit, Atomic, System, Counter-System, Investigators, Time Offender, Rewind Dice, Rewind Percentage, Merged, Branched, Minor Conflict, Major Conflict, Evidence, Fact, Condition, Causal Table.
 
 ## Synchronization Workflow
 
 When updating a rule or scenario:
 
-1. Start from the approved change in either language; when the original design change is written in French, translate it into English.
+1. Record approved design changes in the French reference, then translate them into English. Contributions in English are welcome but must be reconciled with the French source before acceptance.
 2. Update both corresponding documents together. Use the [bilingual document index](./i18n/README.md#document-correspondence) to identify the counterpart.
 3. Keep game terms in English in the French version.
 4. If the change affects dice tables, regenerate the abacus files using `scripts/simulate_dice_rolls.py --abacus`.
