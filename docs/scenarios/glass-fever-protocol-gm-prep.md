@@ -73,7 +73,7 @@ The `Time Flow` has exactly 20 `Atomic Time Units` before the `Now`. `Time Unit 
 | <a id="tu20"></a>20 | Spring 2116 | Voss infiltrates virology R&D archives. | No original virus trace; he loses his `Counter-System` control ring. |
 | <a id="tu19"></a>19 | Summer 2116 | Toulouse's health network launches a pulmonary study. | Voss sees the legal sample route he needs. |
 | <a id="tu18"></a>18 | Autumn 2116 | `L.C.L.B` raids a downtown pet shop and releases caged animals. | First visible group action; the false culprit becomes public. |
-| <a id="tu17"></a>17 | Winter 2116-2117 | Voss joins the study, accesses sampling shipments, and creates the first strain; `L.C.L.B` vandalizes the virology R&D lab, releases experimental animals, and wrecks equipment. | Future research creates the strain; activism creates the judicial link used for false disease blame. |
+| <a id="tu17"></a>17 | Winter 2116-2117 | Voss joins the study, accesses sampling shipments, and creates the first strain; `L.C.L.B` vandalizes the virology R&D lab, releases experimental animals, and wrecks equipment. | Voss uses his expertise as a virologist and his future research; the activism creates the judicial link used for false disease blame. |
 | <a id="tu16"></a>16 | January 2117 | Alice appears in a degraded intake file. | The `System` has touched the case and concealed her relationship with Voss. |
 | <a id="tu15"></a>15 | February 2117 | Bob finds contradictory cargo routes in Toulouse. | The ampoule route is unstable. |
 | <a id="tu14"></a>14 | March 2117 | Charlie detects impossible timestamps. | `Counter-System` residue exists. |
@@ -85,7 +85,7 @@ The `Time Flow` has exactly 20 `Atomic Time Units` before the `Now`. `Time Unit 
 | <a id="tu08"></a>8 | September 2117 | The first clinic reports crystalline lung tissue. | Cure `Evidence` exists here. |
 | <a id="tu07"></a>7 | October 2117 | Voss changes his movement identity. | He starts watching the `Investigators`. |
 | <a id="tu06"></a>6 | November 2117 | The epidemic reaches three Toulouse districts. | The original `Now` becomes likely. |
-| <a id="tu05"></a>5 | December 2117 | The team converges on Toulouse; a news article revives the R&D vandalism, investigation, and trial of `L.C.L.B`. | Security pressure begins; the judicial false lead strengthens. |
+| <a id="tu05"></a>5 | December 2117 | Alice, Bob, Charlie, and Dana converge on Toulouse; a news article revives the R&D vandalism, investigation, and trial of `L.C.L.B`. | Security pressure begins; the judicial false lead strengthens. |
 | <a id="tu04"></a>4 | January 2118 | Voss moves ampoules through a Toulouse relay clinic. | Final carrier route. |
 | <a id="tu03"></a>3 | Spring 2118 | Glass Fever becomes global. | Catastrophe locked. |
 | <a id="tu02"></a>2 | 2119-2122 | Sealed cities form. | The future `System` can exist. |
@@ -99,7 +99,7 @@ flowchart LR
   TU20["TU20<br/>Voss loses his ring"] --> TU19["TU19<br/>Lung study begins"]
   TU19 --> TU18["TU18<br/>L.C.L.B pet-shop release"]
   TU18 --> TU17["TU17<br/>Strain created / lab vandalized"]
-  TU17 --> TU16["TU16<br/>Alice intake record"]
+  TU17 --> TU16["TU16<br/>Alice intake record / parentage concealed"]
   TU16 --> TU15["TU15<br/>Toulouse cargo conflicts"]
   TU15 --> TU14["TU14<br/>Impossible timestamps"]
   TU14 --> TU13["TU13<br/>L.C.L.B survivor interview"]
