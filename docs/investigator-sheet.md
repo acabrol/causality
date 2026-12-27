@@ -79,8 +79,8 @@ Status: Open / Merged / Blocked (Minor) / Blocked (Major) / Closed / Failed
 | Rewind % | Outcome |
 |---:|---|
 | ≥ 80% | Critical success |
-| 50-79% | Partial success (roll d10 consequence) |
-| 21-49% | Partial failure (roll d10 small gain) |
+| 50% ≤ Rewind Percentage < 80% | Partial success (roll d10 consequence) |
+| 20% < Rewind Percentage < 50% | Partial failure (roll d10 small gain) |
 | ≤ 20% | Critical failure |
 
 Percentage action roll:
