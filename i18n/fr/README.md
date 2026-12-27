@@ -113,8 +113,8 @@ La [table bilingue complète](../README.md#document-correspondence) recense les 
 
 ## Politique de langue
 
-- Anglais : version publique principale et canonique du depot.
-- Francais : langue de travail, brouillons, sources originales et traductions sous `i18n/fr/`.
+- Anglais : version publique principale de diffusion.
+- Français : langue de conception et de référence faisant foi pour les règles et scénarios, sous `i18n/fr/`.
 - Les documents principaux en anglais doivent avoir un equivalent francais dans `i18n/fr/`.
 - Le contenu concu en francais doit etre traduit ou adapte en anglais avant d'etre promu a la racine ou dans `docs/`.
 - Les mots-cles de jeu restent en anglais dans toutes les langues.
