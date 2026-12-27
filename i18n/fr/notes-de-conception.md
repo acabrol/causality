@@ -125,8 +125,8 @@ Les hauts resultats sont meilleurs, car le de doit couvrir la distance depuis le
 | Rewind Percentage | Effet |
 |---:|---|
 | 80% ou plus | Reussite critique |
-| 50-79% | Reussite partielle avec consequence |
-| 21-49% | Echec partiel |
+| 50% ≤ Rewind Percentage < 80% | Reussite partielle avec consequence |
+| 20% < Rewind Percentage < 50% | Echec partiel |
 | 20% ou moins | Echec critique |
 
 Exemple : depuis le Now en Time Unit 0 vers la Time Unit 2, la distance de rewind est `2`. Avec un d4, un resultat de `1` donne `50%`, donc une reussite partielle. Un resultat de `2`, `3` ou `4` donne au moins `100%`, donc une reussite critique.
