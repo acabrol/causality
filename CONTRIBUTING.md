@@ -42,8 +42,8 @@ Fix typos, clarify rules, improve examples, or add diagrams.
 
 When updating a rule or scenario:
 
-1. Update the English canonical file first.
-2. Propagate the change to the corresponding French file in `i18n/fr/`.
+1. Start from the approved change in either language; when the original design change is written in French, translate it into English.
+2. Update both corresponding documents together. Use the [bilingual document index](./i18n/README.md#document-correspondence) to identify the counterpart.
 3. Keep game terms in English in the French version.
 4. If the change affects dice tables, regenerate the abacus files using `scripts/simulate_dice_rolls.py --abacus`.
 
@@ -51,10 +51,14 @@ When updating a rule or scenario:
 
 | Type | English Path | French Path |
 |---|---|---|
+| README | `README.md` | `i18n/fr/README.md` |
+| Contribution | `CONTRIBUTING.md` | `i18n/fr/CONTRIBUTING.md` |
 | Scenario | `docs/scenarios/scenario-name-gm-prep.md` | `i18n/fr/scenarios/nom-scenario-preparation-mj.md` |
 | Abacus | `docs/abacus/dN.md` | `i18n/fr/abaques/dN.md` |
 | Core rules | `docs/game-design.md` | `i18n/fr/causalite-jeu-de-role.md` |
 | GM guide | `docs/game-master-guide.md` | `i18n/fr/guide-maitre-de-jeu.md` |
+| Quickstart | `docs/quickstart.md` | `i18n/fr/quickstart.md` |
+| Investigator Sheet | `docs/investigator-sheet.md` | `i18n/fr/fiche-investigator.md` |
 
 ## Code Style
 
