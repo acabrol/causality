@@ -9,7 +9,7 @@
 This is the master source for a teaser, pitch deck, publisher submission, or investor conversation about **Causality**. It combines reusable presentation copy with a factual project brief and proposed commercial directions. Here, “publisher” means a tabletop game publishing partner.
 
 - **Prepared:** 27 October 2026, from the repository documentation available on that date.
-- **Canonical language:** English. [French companion](../i18n/fr/source-presentation.md).
+- **Authoritative design language:** French. English is the main language for public distribution. [French source](../i18n/fr/source-presentation.md).
 - **Documented:** supported by the linked project sources; this does not mean independently audited.
 - **Proposed:** a positioning, product, or presentation idea for discussion, without a production commitment.
 - **To complete:** information the creator must supply before the relevant claim appears in an external presentation.
@@ -62,7 +62,7 @@ The present is evidence. Somewhere behind it lies a chain of causes nobody fully
 | Development stage | Design draft with rules and materials ready for further playtesting; balance questions remain open. |
 | Available scenarios | Five written GM scenario preparations. |
 | Recorded table test | [Glass Fever Protocol](scenarios/glass-fever-protocol-gm-prep.md) starter mode: 2 players, approximately 4 hours, without an active Time Offender. |
-| Languages | English canonical documentation and French companion material. |
+| Languages | French reference documentation and English public translations. |
 | Repository license | CC0 1.0 Universal, as stated in the repository license and contribution guide. |
 | Commercial readiness | Release date, production specification, pricing, budget, team credits, and commercial traction are to complete. |
 
