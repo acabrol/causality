@@ -115,8 +115,8 @@ Ces observations proviennent des documents français consultés. Elles signalent
 
 | Point relevé | Incidence | Choix de la source de présentation |
 |---|---|---|
-| La section 7 du document de conception donne encore un exemple de présent en unité 20, alors que sa section 5.2, le guide de démarrage et [Fièvre de Verre](scenarios/protocole-fievre-de-verre-preparation-mj.md) placent le Now en TU0. | Confusion possible sur la direction de la carte. | TU0 est le Now ; TU20 est le plus ancien état antérieur. |
-| Les catégories de Rewind sont écrites « 50-79 % » et « 21-49 % », mais les résultats peuvent être décimaux. | Bornes et convention d’arrondi à expliciter pour une édition. | Reprise des catégories affichées, sans inventer de nouvelle règle. |
+| L’ancien exemple français plaçant le Now en TU20 a été corrigé en TU0. | Résolu lors de la synchronisation bilingue. | TU0 est le Now ; TU20 est le plus ancien état antérieur. |
+| Les bornes de Rewind ont été clarifiées conformément au simulateur et aux abaques. | Résolu : comparer le pourcentage non arrondi. | Échec critique ≤20 % ; échec partiel >20 % et <50 % ; réussite partielle ≥50 % et <80 % ; réussite critique ≥80 %. |
 | Le replay d’initiation déplace une cible de TU14 à TU8 par `14 - 6`, après un résultat de Rewind de 11. Le guide décrit pourtant une soustraction du résultat du Rewind Die. | Confusion apparente entre le numéro de conséquence et le résultat d’ouverture. | Cet exemple chiffré n’est pas utilisé pour démontrer la conséquence. |
 | Le replay complet contient un percentile forcé de 85, alors que le dé décrit produit des dizaines de 0 à 90. | Exemple à harmoniser avec le dé prévu. | Seules les valeurs décrites pour ce dé sont utilisées. |
 | Le replay complet utilise d6 pour une matraque non létale, contre d8 dans le tableau général. | Exemple à clarifier ou à justifier comme exception. | Le tableau de la présentation suit le guide de démarrage. |
