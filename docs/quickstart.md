@@ -116,8 +116,8 @@ High results are better because the die must cover the distance back from the No
 | Rewind Percentage | Outcome |
 |---:|---|
 | 80% or more | Critical success |
-| 50-79% | Partial success with a consequence |
-| 21-49% | Partial failure |
+| 50% ≤ Rewind Percentage < 80% | Partial success with a consequence |
+| 20% < Rewind Percentage < 50% | Partial failure |
 | 20% or less | Critical failure |
 
 On a partial success, the Branched Timeline opens, but roll a d10 for a negative consequence.
