@@ -1,6 +1,6 @@
 # Causality
 
-[Version française](./i18n/fr/README.md)
+[Version française — authoritative design reference](./i18n/fr/README.md)
 
 **Causality is a cooperative causal-investigation tabletop role-playing game for 2 to 5 players and one Game Master.**
 
