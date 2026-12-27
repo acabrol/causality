@@ -84,6 +84,7 @@ Causality is inspired by [Continuum: Roleplaying in the Yet](http://www.aetherco
 - [The Clockmaker's Child](./docs/scenarios/clockmakers-child-gm-prep.md): family-origin paradox scenario built around a clock regulator and a Foundry Gala.
 - [The Iron Witness](./docs/scenarios/iron-witness-gm-prep.md): archive-origin survival scenario with a relentless Counter-System agent.
 - [Public Record Trap](./docs/scenarios/public-record-trap-gm-prep.md): public-record identity trap scenario with a municipal Counter-System.
+- [NotebookLM discovery kit prompts](./docs/notebooklm-discovery-kit-prompts.md): prompts for the public-facing slide deck, teaser, and infographic.
 - [Language Support](./i18n/README.md): current multilingual structure.
 - [French Version](./i18n/fr/README.md): French documentation index and translations.
 
