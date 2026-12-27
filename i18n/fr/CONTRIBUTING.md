@@ -34,15 +34,15 @@ Corrigez les fautes, clarifiez les regles, ameliorez les exemples ou ajoutez des
 
 ## Langue et terminologie
 
-- La **langue canonique** est l'anglais. Les fichiers sous `/docs/` sont les versions publiques de reference.
-- La **langue de conception originale** est le francais. Les fichiers sous `/i18n/fr/` sont maintenus avec les versions anglaises.
+- La **langue principale de diffusion** est l'anglais. Les fichiers sous `/docs/` constituent la traduction publique anglaise.
+- Le **français est la langue de conception et de référence faisant foi**. En cas de divergence de sens ou de règle, les fichiers sous `/i18n/fr/` priment.
 - Les **termes de jeu** restent en anglais dans toutes les langues : Main Timeline, Branched Timeline, Time Flow, Now, Time Unit, Atomic, System, Counter-System, Investigators, Time Offender, Rewind Dice, Rewind Percentage, Merged, Branched, Minor Conflict, Major Conflict, Evidence, Fact, Condition, Causal Table.
 
 ## Workflow de synchronisation
 
 Quand vous mettez a jour une regle ou un scenario :
 
-1. Partez de la modification validée dans l’une ou l’autre langue ; lorsque la conception originale est rédigée en français, traduisez-la en anglais.
+1. Inscrivez la modification validée dans la référence française, puis traduisez-la en anglais. Les contributions en anglais sont bienvenues, mais doivent être alignées sur la référence française avant acceptation.
 2. Mettez à jour les deux documents correspondants ensemble. Consultez la [table bilingue](../README.md#document-correspondence) pour trouver l’équivalent.
 3. Gardez les termes de jeu en anglais dans la version francaise.
 4. Si le changement affecte les tables de des, regenerez les abaques avec `scripts/simulate_dice_rolls.py --abacus`.
