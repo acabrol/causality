@@ -125,13 +125,13 @@ Higher results are better, because the die must cover the distance from the Now.
 | Rewind Percentage | Outcome |
 |---:|---|
 | 80% or more | Critical success |
-| 50-79% | Partial success with a consequence |
-| 21-49% | Partial failure |
+| 50% ≤ Rewind Percentage < 80% | Partial success with a consequence |
+| 20% < Rewind Percentage < 50% | Partial failure |
 | 20% or less | Critical failure |
 
 Example: from Now at Time Unit 0 to Time Unit 2, rewind distance is `2`. On a d4, a `1` gives `50%`, a partial success. A `2`, `3`, or `4` gives at least `100%`, a critical success.
 
-Example: from Now at Time Unit 0 to Time Unit 19, rewind distance is `19`. On a d20, `16` to `20` is a critical success; `10` to `15` is a partial success; `4` to `9` is a partial failure; and `1` to `3` is a critical failure.
+Example: from Now at Time Unit 0 to Time Unit 19, rewind distance is `19`. On a d20, `16` to `20` gives at least `80%`, a critical success; `10` to `15` is a partial success; `4` to `9` is a partial failure; and `1` to `3` is a critical failure.
 
 A d20 can therefore be spent on a rewind of `2` Time Units if it is the only remaining Rewind Die. Conversely, a d4 can be spent on a rewind of `19` Time Units, but cannot reach `50%`, so it cannot open a stable Branched Timeline at that distance.
 
