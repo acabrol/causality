@@ -115,8 +115,8 @@ These observations come from the French documents consulted. They identify revie
 
 | Observation | Impact | Presentation-Source Choice |
 |---|---|---|
-| Section 7 of the French design document still gives an example of the present at unit 20, while its section 5.2, the quickstart, and [Glass Fever](scenarios/glass-fever-protocol-gm-prep.md) place Now at TU0. | Possible confusion about map direction. | TU0 is Now; TU20 is the oldest earlier state. |
-| Rewind categories are written “50-79%” and “21-49%,” although results can have decimals. | Bounds and rounding conventions need explicit editorial treatment. | Repeat the displayed categories without inventing a new rule. |
+| The old French example placing Now at TU20 has been corrected to TU0. | Resolved in the bilingual rules synchronization. | TU0 is Now; TU20 is the oldest earlier state. |
+| The Rewind boundary notation has been clarified to match the simulator and abaci. | Resolved: compare the unrounded percentage. | Critical failure ≤20%; partial failure >20% and <50%; partial success ≥50% and <80%; critical success ≥80%. |
 | The starter replay moves TU14 to TU8 using `14 - 6`, after a Rewind result of 11. The guide instead describes subtracting the Rewind Die result. | Apparent confusion between the consequence number and opening result. | Do not use that numerical example to demonstrate the consequence. |
 | The complete replay includes a forced percentile 85, although the described die produces tens from 0 to 90. | Harmonize the example with the specified die. | Use only the values described for that die. |
 | The complete replay uses d6 for a non-lethal baton, against d8 in the general table. | Clarify the example or justify an exception. | The presentation table follows the quickstart. |
