@@ -42,8 +42,8 @@ Corrigez les fautes, clarifiez les regles, ameliorez les exemples ou ajoutez des
 
 Quand vous mettez a jour une regle ou un scenario :
 
-1. Mettez d'abord a jour le fichier anglais canonique.
-2. Repercutez le changement dans le fichier francais correspondant sous `i18n/fr/`.
+1. Partez de la modification validée dans l’une ou l’autre langue ; lorsque la conception originale est rédigée en français, traduisez-la en anglais.
+2. Mettez à jour les deux documents correspondants ensemble. Consultez la [table bilingue](../README.md#document-correspondence) pour trouver l’équivalent.
 3. Gardez les termes de jeu en anglais dans la version francaise.
 4. Si le changement affecte les tables de des, regenerez les abaques avec `scripts/simulate_dice_rolls.py --abacus`.
 
