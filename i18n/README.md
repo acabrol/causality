@@ -1,6 +1,6 @@
 # Language Support
 
-The official main language of this repository is **English**.
+The primary public language of this repository is **English**. **French is the authoritative language for the original design, rules, scenarios, and their interpretation.**
 
 The game may be designed and drafted in French because that is the author's natural working language. However, all primary public documentation at the repository root and in `docs/` must be written in English. French drafts, translations, and original source material live under `i18n/fr/`.
 
@@ -8,14 +8,14 @@ Currently supported languages:
 
 | Language | Path | Status |
 |---|---|---|
-| English | `/README.md`, `/docs/` | Official primary version |
-| French | `/i18n/fr/` | Working language, original source, and translation area |
+| English | `/README.md`, `/docs/` | Primary public translation |
+| French | `/i18n/fr/` | Authoritative source for design and meaning |
 
 French support page: [Support linguistique](./fr/support-linguistique.md).
 
 ## Policy
 
-- Keep English documentation as the canonical public version.
+- Keep English documentation as the primary public translation. Where editions differ, the French source prevails.
 - French can be used for design notes, drafts, and original thinking.
 - Keep French material under `i18n/fr/`.
 - Translate or adapt French design work into English before promoting it to root-level or `docs/` documentation.
@@ -55,4 +55,4 @@ French support page: [Support linguistique](./fr/support-linguistique.md).
 | [`docs/abacus/d12.md`](../docs/abacus/d12.md) | [`i18n/fr/abaques/d12.md`](../i18n/fr/abaques/d12.md) |
 | [`docs/abacus/d20.md`](../docs/abacus/d20.md) | [`i18n/fr/abaques/d20.md`](../i18n/fr/abaques/d20.md) |
 
-For synchronization, compare both versions before merging a rules or scenario update. Original French design work should be translated into English; existing English-only detail should not be discarded. Check formulas, numeric tables, worked examples and internal links against the shared rules. The two sets of generated Rewind Dice abaci must match.
+For synchronization, compare both versions before merging a rules or scenario update. Translate approved French changes into English and retain compatible English explanations only when supported by the French rules. Resolve conflicts in favor of the French reference. Check formulas, numeric tables, worked examples and internal links against the shared rules. The two sets of generated Rewind Dice abaci must match.
