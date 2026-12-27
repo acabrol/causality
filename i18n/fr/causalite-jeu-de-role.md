@@ -428,13 +428,13 @@ Cette divergence n’est pas immédiatement une erreur : elle constitue précis�
 
 Les Branched Timelines sont ordonnées par les unités dont elles partent.
 
-Une Branched Timeline ouverte à l’unité 14 peut modifier une condition dont dépend une action réalisée dans une Branched Timeline ouverte à l’unité 15.
+Une Branched Timeline ouverte à la Time Unit 6 peut modifier une condition dont dépend une action réalisée dans une Branched Timeline ouverte à la Time Unit 5. Une Time Unit de valeur supérieure est antérieure, car le Now est la Time Unit 0.
 
 Exemple :
 
-1. Alice ouvre une Branched Timeline à l’unité 15.
+1. Alice ouvre une Branched Timeline à la Time Unit 5.
 2. Elle récupère dans un coffre un code permettant de désamorcer une bombe.
-3. Un autre enquêteur ouvre ensuite une Branched Timeline à l’unité 14.
+3. Un autre enquêteur ouvre ensuite une Branched Timeline à la Time Unit 6.
 4. Il remplace le papier dans le coffre par un faux code.
 5. Lorsque la causalité est réexécutée, Alice récupère désormais le faux code.
 6. La bombe peut exploser conformément au fait présent sur la Main Timeline.
@@ -502,7 +502,7 @@ Un conflit majeur :
 
 La Main Timeline contient le fait :
 
-> Le laboratoire explose à l’unité 16.
+> Le laboratoire explose à la Time Unit 4.
 
 Alice désamorce la bombe dans sa Branched Timeline.
 
@@ -740,8 +740,8 @@ La Main Timeline partagée est dessinée au centre de la table.
 Elle peut prendre la forme :
 
 ```text
-01 — 02 — 03 — 04 — ... — 18 — 19 — 20
-                                      PRÉSENT
+TU20 — TU19 — TU18 — ... — TU02 — TU01 — TU00 / Now
+plus ancien                           plus récent   présent
 ```
 
 Le maître de jeu y inscrit les faits devenus vrais et observables.
@@ -751,11 +751,11 @@ Le maître de jeu y inscrit les faits devenus vrais et observables.
 Les joueurs tracent leurs Branched Timelines au-dessus ou au-dessous de la Main Timeline.
 
 ```text
-MAIN :  01 — 02 — 03 — 04 — 05 — 06 — ... — 20
+MAIN :      TU20 — TU19 — TU18 — ... — TU02 — TU01 — TU00 / Now
                        \
-BRANCHE A :             A1 — A2 — A3 — MERGE
-                  \
-BRANCHE B :        B1 — B2 — MERGE
+BRANCHE A :             A1 — A2 — A3 — MERGE VERS NOW
+                                   \
+BRANCHE B :                         B1 — B2 — MERGE VERS NOW
 ```
 
 Aucune Branched Timeline n’est effacée.
@@ -937,15 +937,15 @@ résultat final < seuil : échec
 La Main Timeline indique :
 
 ```text
-Unité 16 : le laboratoire explose.
-Unité 20 : les enquêteurs commencent leur mission.
+Time Unit 4 : le laboratoire explose.
+Time Unit 0 : les enquêteurs commencent leur mission au Now.
 ```
 
 Une preuve révèle qu’Alice avait accès à un code de désamorçage.
 
 ### Branched Timeline d’Alice
 
-Alice ouvre une Branched Timeline à l’unité 15.
+Alice ouvre une Branched Timeline à la Time Unit 5.
 
 Elle :
 
@@ -969,7 +969,7 @@ Le merge est bloqué par un conflit majeur.
 
 ### Branched Timeline corrective
 
-Un autre enquêteur ouvre une Branched Timeline à l’unité 14.
+Un autre enquêteur ouvre une Branched Timeline à la Time Unit 6.
 
 Il :
 
@@ -982,7 +982,7 @@ Lors de la réexécution :
 1. Alice récupère le faux code ;
 2. elle échoue à désamorcer la bombe ;
 3. l’explosion se produit ;
-4. le fait de l’unité 16 redevient possible.
+4. le fait de la Time Unit 4 redevient possible.
 
 La Branched Timeline corrective permet alors de résoudre le conflit majeur.
 
