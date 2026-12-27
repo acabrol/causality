@@ -116,8 +116,8 @@ Les hauts resultats sont meilleurs, car le de doit couvrir la distance depuis le
 | Rewind Percentage | Resultat |
 |---:|---|
 | 80% ou plus | Reussite critique |
-| 50-79% | Reussite partielle avec consequence |
-| 21-49% | Echec partiel |
+| 50% ≤ Rewind Percentage < 80% | Reussite partielle avec consequence |
+| 20% < Rewind Percentage < 50% | Echec partiel |
 | 20% ou moins | Echec critique |
 
 Sur une reussite partielle, la Branched Timeline s'ouvre, mais lancez un d10 pour une consequence negative.
