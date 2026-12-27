@@ -82,6 +82,8 @@ Causality est inspire de [Continuum: Roleplaying in the Yet](http://www.aetherco
 - [L'enfant de l'horloger](./scenarios/enfant-de-l-horloger-preparation-mj.md) : scenario de paradoxe d'origine familiale.
 - [Temoin de fer](./scenarios/temoin-de-fer-preparation-mj.md) : scenario de survie autour d'une origine d'archive et d'un agent Counter-System.
 - [Piege des archives publiques](./scenarios/piege-des-archives-publiques-preparation-mj.md) : scenario de piege identitaire dans les archives publiques.
+- [Prompts NotebookLM pour le kit découverte](./prompts-notebooklm-kit-decouverte.md) : diaporama, teaser et infographie sans révélation.
+- [Simulation de partie](./simulation-de-partie.md) : index des déroulés jouables.
 - [Support linguistique](./support-linguistique.md) : structure multilingue actuelle.
 - [Contribuer](./CONTRIBUTING.md) : regles de contribution et de synchronisation bilingue.
 
@@ -103,29 +105,7 @@ Causality est inspire de [Continuum: Roleplaying in the Yet](http://www.aetherco
 
 ## Correspondance des documents
 
-| Anglais | Francais |
-|---|---|
-| `/README.md` | `/i18n/fr/README.md` |
-| `/CONTRIBUTING.md` | `/i18n/fr/CONTRIBUTING.md` |
-| `/i18n/README.md` | `/i18n/fr/support-linguistique.md` |
-| `/docs/game-design.md` | `/i18n/fr/causalite-jeu-de-role.md` |
-| `/docs/presentation-source.md` | `/i18n/fr/source-presentation.md` |
-| `/docs/game-master-guide.md` | `/i18n/fr/guide-maitre-de-jeu.md` |
-| `/docs/quickstart.md` | `/i18n/fr/quickstart.md` |
-| `/docs/investigator-sheet.md` | `/i18n/fr/fiche-investigator.md` |
-| `/docs/abacus/README.md` | `/i18n/fr/abaques/README.md` |
-| `/docs/abacus/d4.md` | `/i18n/fr/abaques/d4.md` |
-| `/docs/abacus/d6.md` | `/i18n/fr/abaques/d6.md` |
-| `/docs/abacus/d8.md` | `/i18n/fr/abaques/d8.md` |
-| `/docs/abacus/d10.md` | `/i18n/fr/abaques/d10.md` |
-| `/docs/abacus/d12.md` | `/i18n/fr/abaques/d12.md` |
-| `/docs/abacus/d20.md` | `/i18n/fr/abaques/d20.md` |
-| `/docs/temporal-effect-ideas.md` | `/i18n/fr/idees-effets-temporels.md` |
-| `/docs/scenarios/glass-fever-protocol-gm-prep.md` | `/i18n/fr/scenarios/protocole-fievre-de-verre-preparation-mj.md` |
-| `/docs/scenarios/ashfall-battalion-gm-prep.md` | `/i18n/fr/scenarios/bataillon-cendre-preparation-mj.md` |
-| `/docs/scenarios/clockmakers-child-gm-prep.md` | `/i18n/fr/scenarios/enfant-de-l-horloger-preparation-mj.md` |
-| `/docs/scenarios/iron-witness-gm-prep.md` | `/i18n/fr/scenarios/temoin-de-fer-preparation-mj.md` |
-| `/docs/scenarios/public-record-trap-gm-prep.md` | `/i18n/fr/scenarios/piege-des-archives-publiques-preparation-mj.md` |
+La [table bilingue complète](../README.md#document-correspondence) recense les équivalences anglais/français, notamment les règles, les scénarios, les notes de conception et les supports de présentation.
 
 ## Sujets GitHub suggeres
 
