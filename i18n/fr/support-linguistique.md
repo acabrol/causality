@@ -20,3 +20,7 @@ Langues actuellement supportees :
 - Ajouter un equivalent francais sous `i18n/fr/` pour chaque document anglais majeur.
 - Garder les mots-cles de jeu en anglais dans toutes les langues, notamment `Main Timeline`, `Branched Timeline`, `Time Flow`, `Now`, `Time Unit`, `Atomic`, `System`, `Investigators`, `Rewind Dice`, `rewind`, `Branched`, `Merged` et `causality`.
 - Ne pas melanger les langues dans les documents a la racine.
+
+## Correspondance des documents
+
+Voir la [table bilingue complète](../README.md#document-correspondence). Avant de synchroniser une modification, comparer les deux versions, vérifier les formules, les tableaux chiffrés, les exemples et les liens ; les deux séries d’abaques générés doivent rester identiques dans leurs valeurs et résultats.
