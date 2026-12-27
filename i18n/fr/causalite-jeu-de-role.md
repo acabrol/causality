@@ -287,7 +287,7 @@ Ils peuvent également produire de nouvelles preuves par leurs actions.
 
 ## 7. Début de partie
 
-La partie commence à l’unité correspondant au présent, par exemple l’unité 20.
+La partie commence au Now, représenté par la Time Unit 0. La Time Unit 20 est l’état causal préparé le plus ancien.
 
 Au départ :
 
@@ -351,8 +351,8 @@ Les hauts résultats sont meilleurs, car le dé doit couvrir la distance depuis 
 | Rewind Percentage | Résultat |
 |---:|---|
 | 80% ou plus | Réussite critique |
-| 50-79% | Réussite partielle avec conséquence |
-| 21-49% | Échec partiel |
+| 50% ≤ Rewind Percentage < 80% | Réussite partielle avec conséquence |
+| 20% < Rewind Percentage < 50% | Échec partiel |
 | 20% ou moins | Échec critique |
 
 Exemple : un rewind de `2` **Time Units** avec un d4 réussit de façon critique sur `2`, `3` ou `4`, et réussit avec conséquence sur `1`.
