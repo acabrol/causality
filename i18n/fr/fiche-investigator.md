@@ -79,8 +79,8 @@ Statut : Ouverte / Merged / Bloquee (Minor) / Bloquee (Major) / Fermee / Echouee
 | Rewind % | Resultat |
 |---:|---|
 | >= 80% | Reussite critique |
-| 50-79% | Reussite partielle (lancer d10 consequence) |
-| 21-49% | Echec partiel (lancer d10 gain mineur) |
+| 50% ≤ Rewind Percentage < 80% | Reussite partielle (lancer d10 consequence) |
+| 20% < Rewind Percentage < 50% | Echec partiel (lancer d10 gain mineur) |
 | <= 20% | Echec critique |
 
 Jet d'action au pourcentage :
