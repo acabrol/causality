@@ -290,6 +290,8 @@ At the start:
 - the case file contains several pieces of evidence;
 - the evidence reveals or places some facts on the Main Timeline.
 
+The initial case file can contain photographs, newspaper articles, objects, witness statements, reports, recordings, and contradictory evidence.
+
 The Game Master writes confirmed facts on the Main Timeline, not simple hypotheses.
 
 Temporary facts created inside a Branched Timeline can be written on that Branched Timeline.
@@ -334,8 +336,8 @@ High results are better because the die must cover the distance back from the No
 | Rewind Percentage | Outcome |
 |---:|---|
 | 80% or more | Critical success |
-| 50-79% | Partial success with a consequence |
-| 21-49% | Partial failure |
+| 50% ≤ Rewind Percentage < 80% | Partial success with a consequence |
+| 20% < Rewind Percentage < 50% | Partial failure |
 | 20% or less | Critical failure |
 
 Example: from Now at Time Unit 0 to Time Unit 2, the rewind distance is `2`. A d4 roll of `1` gives `50%`, a partial success. A d4 roll of `2`, `3`, or `4` gives at least `100%`, a critical success.
@@ -642,6 +644,8 @@ This may represent:
 - madness;
 - an inability to impose a version during a merge.
 
+The exact treatment of madness remains to be defined.
+
 ## 17. Human Scale and Fast Combat
 
 By default, all investigators have normal human characteristics. The game does not use complex tactical combat by default, because combat is not the core challenge. When violence happens, it should resolve quickly and return attention to the investigation, the causal map, and the consequences of the action.
@@ -705,7 +709,7 @@ When all System energy represented by Rewind Dice is consumed by the Time Flow:
 
 Facts experienced in non-Merged Branched Timelines remain in the investigators' memories.
 
-The number or weight of divergent facts may create final Mental Load penalties or determine whether a character breaks psychologically.
+The number or weight of divergent facts may create final Mental Load penalties or determine whether a character breaks psychologically. The exact final scoring scale remains to be defined.
 
 If the final state of the Main Timeline is no longer coherent with the original Now defined at the beginning of the game, according to the Game Master's core events, the observed state is no longer the original Now. Reality diverges from the origin, and the Investigators' reality is lost.
 
@@ -964,16 +968,16 @@ The percentile d10 values are:
 90 = 90
 ```
 
-Difficulty modifiers:
+Difficulty thresholds (apply Mental Load before comparing the roll):
 
-| Difficulty | Modifier |
-|---|---|
-| Very easy | x 10 |
-| Easy | x 2 |
-| Average | x 1 |
-| Difficult | / 2 |
-| Very difficult | / 4 |
-| Impossible | / 100 |
+| Difficulty | Threshold |
+|---|---:|
+| Very easy | 0 |
+| Easy | 20 |
+| Average | 50 |
+| Difficult | 70 |
+| Very difficult | 90 |
+| Impossible | 100 |
 
 ### Minor Conflict Resolution
 
@@ -994,8 +998,8 @@ Rewind Percentage = (Rewind Die result / rewind distance) x 100
 
 ```text
 Rewind Percentage >= 80: critical success
-Rewind Percentage 50-79: partial success with a consequence
-Rewind Percentage 21-49: partial failure
+50 <= Rewind Percentage < 80: partial success with a consequence
+20 < Rewind Percentage < 50: partial failure
 Rewind Percentage <= 20: critical failure
 ```
 
