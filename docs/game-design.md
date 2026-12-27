@@ -1,6 +1,6 @@
 # Causality Game Design
 
-This document is the main English design reference for **Causality**, a cooperative causal-investigation tabletop RPG.
+This is the English translation of the [French design reference](../i18n/fr/causalite-jeu-de-role.md) for **Causality**, a cooperative causal-investigation tabletop RPG. When wording or interpretation differs, the French design reference takes precedence.
 
 ## Inspiration
 
@@ -443,13 +443,13 @@ The Branched Timeline may diverge from the Main Timeline. That is not immediatel
 
 Branched Timelines are ordered by the Time Units where they are Branched.
 
-A Branched Timeline opened at Time Unit 14 can change a condition for an action performed in a Branched Timeline opened at Time Unit 15.
+A Branched Timeline opened at Time Unit 6 can change a condition for an action performed in a Branched Timeline opened at Time Unit 5. A higher Time Unit number is earlier because the Now is Time Unit 0.
 
 Example:
 
-1. Alice opens a Branched Timeline at Time Unit 15.
+1. Alice opens a Branched Timeline at Time Unit 5.
 2. She retrieves a code from a safe to defuse a bomb.
-3. Another investigator opens a Branched Timeline at Time Unit 14.
+3. Another investigator then opens a Branched Timeline at Time Unit 6.
 4. They replace the paper in the safe with a fake code.
 5. When causality is replayed, Alice now retrieves the fake code.
 6. The bomb can explode as required by the current Main Timeline.
@@ -514,7 +514,7 @@ Example:
 The Main Timeline contains this fact:
 
 ```text
-Unit 16: the laboratory explodes.
+Time Unit 4: the laboratory explodes.
 ```
 
 Alice defuses the bomb in her Branched Timeline.
@@ -711,7 +711,7 @@ Facts experienced in non-Merged Branched Timelines remain in the investigators' 
 
 The number or weight of divergent facts may create final Mental Load penalties or determine whether a character breaks psychologically. The exact final scoring scale remains to be defined.
 
-If the final state of the Main Timeline is no longer coherent with the original Now defined at the beginning of the game, according to the Game Master's core events, the observed state is no longer the original Now. Reality diverges from the origin, and the Investigators' reality is lost.
+If the final state of the Main Timeline is no longer coherent with the original Now defined at the beginning of the game, according to the Game Master's core events, the observed state is no longer the original Now. Reality diverges from the origin: Investigators or elements of the initial state may disappear.
 
 ## 20. Victory Conditions and Endings
 
@@ -719,7 +719,7 @@ If the final state of the Main Timeline is no longer coherent with the original 
 
 - The investigation is solved.
 - The causes required by the Now are coherent.
-- The resulting state matches the original Now or a coherent accepted Now.
+- The resulting state matches the intended present.
 - All investigators retain enough psychological continuity.
 - Remaining divergences are absent or tolerable.
 
@@ -741,8 +741,8 @@ This is the best ending.
 
 - The players fail to produce a coherent resulting state.
 - Major conflicts remain when the Time Flow closes.
-- The final Main Timeline is no longer coherent with the original Now.
-- Reality diverges from the origin, and the Investigators' reality is lost.
+- The present can no longer be explained by the remaining causes.
+- The Investigators or some elements of the initial state may disappear.
 
 ## 21. Table Layout
 
@@ -917,6 +917,9 @@ Use [Glass Fever Protocol](./scenarios/glass-fever-protocol-gm-prep.md) as the f
 | Major conflict | Structural incompatibility requiring a corrective Branched Timeline |
 | Minor conflict | Local opposition between versions, resolved by choice and percentage action roll |
 | Mental Load | Psychic pressure that penalizes action attempts and causes madness at `100` |
+| Non-Merged Branched Timeline | An experienced but unintegrated reality that increases Mental Load |
+| Closure | Energy exhaustion and the disappearance of perceptible alternate states |
+| Resulting State | The only observable state after closure |
 | Non-Merged Branched Timeline | Lived reality not integrated into the shared state, increasing Mental Load |
 | Closure | End of energy and disappearance of perceptible alternatives |
 | Resulting state | The only observable state after closure |
