@@ -117,7 +117,7 @@ These observations come from the French documents consulted. They identify revie
 |---|---|---|
 | The old French example placing Now at TU20 has been corrected to TU0. | Resolved in the bilingual rules synchronization. | TU0 is Now; TU20 is the oldest earlier state. |
 | The Rewind boundary notation has been clarified to match the simulator and abaci. | Resolved: compare the unrounded percentage. | Critical failure ≤20%; partial failure >20% and <50%; partial success ≥50% and <80%; critical success ≥80%. |
-| The starter replay moves TU14 to TU8 using `14 - 6`, after a Rewind result of 11. The guide instead describes subtracting the Rewind Die result. | Apparent confusion between the consequence number and opening result. | Do not use that numerical example to demonstrate the consequence. |
+| The two consequence-6 examples in Glass Fever Protocol have been corrected to subtract the Rewind Die result. | Resolved in the bilingual scenario. | The original destinations and narrative outcomes are preserved. |
 | The complete replay includes a forced percentile 85, although the described die produces tens from 0 to 90. | Harmonize the example with the specified die. | Use only the values described for that die. |
 | The complete replay uses d6 for a non-lethal baton, against d8 in the general table. | Clarify the example or justify an exception. | The presentation table follows the quickstart. |
 | General complete convergence requires sufficient psychological continuity; the replay calls its ending complete convergence with Alice mentally lost. | Distinguish investigation resolution from character outcome. | Describe coherent reality that can leave lasting consequences. |
