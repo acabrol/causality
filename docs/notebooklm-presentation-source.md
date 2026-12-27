@@ -195,8 +195,8 @@ Rewind Percentage = die result / distance from the Now × 100
 | Outcome Described by the Rules | Effect |
 |---|---|
 | 80% or more | Critical success: successful opening. |
-| 50 to 79% | Partial success: opening with a negative consequence. |
-| 21 to 49% | Partial failure: no stable branch, but a small investigation gain. |
+| 50% ≤ Rewind Percentage < 80% | Partial success: opening with a negative consequence. |
+| 20% < Rewind Percentage < 50% | Partial failure: no stable branch, but a small investigation gain. |
 | 20% or less | Critical failure: no stable branch and no small gain. |
 
 Results may exceed 100%. Example from the quickstart: targeting TU14 with a d12 and rolling 9 gives about 64%, an opening with a consequence. These percentages are **opening scores**, not directly a die's success probability.
