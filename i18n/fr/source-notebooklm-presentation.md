@@ -427,11 +427,11 @@ Pour les joueurs, consacrer davantage de place aux diapositives 1 à 5. Pour les
 
 ## 15. Direction visuelle et sonore proposée
 
-**Statut : pistes créatives, aucune charte graphique définitive n’est attestée.**
+**Statut :** la [direction artistique validée](./charte-visuelle.md) définit les deux identités ; les propositions sonores restent des pistes créatives.
 
-L’identité visuelle peut associer l’enquête documentaire et la fragilité du verre : dossiers cliniques, encre d’archive, lumière froide, scellés, surfaces cristallines et fils reliant les faits. Toulouse doit rester l’ancrage explicite du récit. Le System peut être évoqué par l’association d’un calculateur quantique et d’un micro-trou noir ; la Causality Gate s’organise autour d’une Main Timeline lisible et de Branch qui convergent vers le Now. Les dés ou capsules d’énergie noire rendent visible la ressource limitée.
+Causality utilise les horloges-dominos, la mesure scientifique, les équations et un laboratoire futuriste associant calculateur quantique et micro-trou noir. Contamination utilise une chaîne de silhouettes humaines propageant le virus comme des dominos, jusqu’à une aberration organique incontrôlée ; Fièvre de Verre ajoute les cristaux translucides dans les tissus pulmonaires. Toulouse reste l’ancrage explicite du récit. Main Timeline, Branches, flèches causales et échelles temporelles forment le vocabulaire graphique commun.
 
-Palette suggérée : ivoire de papier, bleu nuit et cyan pâle ; ambre pour une branche ouverte, rouge pour un conflit, vert discret pour une intégration réussie. La carte causale doit rester lisible avec peu de points à l’écran, même si le jeu complet en utilise vingt.
+Palette : bleu nuit, cyan et titane pour Causality ; rouge sanguin, bordeaux, rose chair et ivoire pour Contamination, avec le cyan scientifique en accent secondaire. Conserver les couleurs fonctionnelles et les libellés des cartes causales. La carte doit rester lisible avec peu de points à l’écran, même si le jeu complet en utilise vingt.
 
 Pour une vidéo, des sons de respiration, de papier, de dés et de verre peuvent accompagner une narration sobre. Le rythme suit une progression : catastrophe, doute, possibilité d’agir, coût, décision.
 

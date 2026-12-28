@@ -10,15 +10,18 @@ import argparse, hashlib, html, io, math, os, re, subprocess, tempfile
 from collections import OrderedDict
 from xml.sax.saxutils import escape
 from lxml import html as lh
+from reportlab import rl_config
+rl_config.useA85 = 0  # Embed JPEG assets directly; no ASCII85 size overhead.
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer,
-    PageBreak, LongTable, Table, TableStyle, KeepTogether, HRFlowable, Flowable, Image)
+    PageBreak, LongTable, Table, TableStyle, KeepTogether, HRFlowable, Flowable, Image, NextPageTemplate)
 from reportlab.platypus.tableofcontents import TableOfContents
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -53,6 +56,28 @@ style('sheethead',fontName='BodyBold',fontSize=11.4,leading=14,textColor=TEAL,sp
 style('sheetbody',fontSize=8.7,leading=11.6,spaceAfter=4)
 style('card',fontSize=10.4,leading=15,spaceAfter=0)
 
+# Two approved editorial palettes. Functional diagram colors remain independent.
+SCIENCE=dict(dark=NAVY,accent=TEAL,pale=PALE,line=LINE,muted=GRAY,ink=INK)
+CONTAMINATION=dict(dark=colors.HexColor('#5D111C'),accent=colors.HexColor('#A51D2D'),pale=colors.HexColor('#FFF7F5'),line=colors.HexColor('#E7BDBA'),muted=colors.HexColor('#81534E'),ink=colors.HexColor('#302327'))
+BASE_ST=ST.copy()
+RED_ST={}
+for name,base in BASE_ST.items():
+    col=base.textColor
+    if name in ('h1','h3','diagramTitle','toc0'):col=CONTAMINATION['dark']
+    elif name in ('h2','label','sheethead'):col=CONTAMINATION['accent']
+    elif name in ('body','small','bullet','cell','quote','card','sheetbody','toc1'):col=CONTAMINATION['ink']
+    elif name=='center':col=CONTAMINATION['muted']
+    RED_ST[name]=ParagraphStyle('contamination-'+name,parent=base,textColor=col)
+BASE_ST['gmnotice']=ParagraphStyle('gmnotice',parent=BASE_ST['body'],fontName='BodyBold',textColor=CONTAMINATION['dark'],backColor=CONTAMINATION['pale'],borderColor=CONTAMINATION['accent'],borderWidth=1,borderPadding=8,spaceAfter=12,leading=15.8)
+RED_ST['gmnotice']=BASE_ST['gmnotice']
+ACTIVE_THEME=SCIENCE
+ART_DIR=ROOT/'assets/visual'
+def set_theme(name):
+    global ST,ACTIVE_THEME
+    ST=RED_ST.copy() if name=='contamination' else BASE_ST.copy()
+    ACTIVE_THEME=CONTAMINATION if name=='contamination' else SCIENCE
+
+
 STR={
 'en':dict(title='QUICKSTART',scenario='Glass Fever Protocol',edition='PLAYTEST EDITION  •  ENGLISH',tag='Investigate the past. Preserve the present.',cover='A complete introductory booklet for a Game Master and 2–5 players. Includes the original starter adventure, the advanced variant and printable sheets.',license='Creative Commons CC0 1.0  •  Alexandre Cabrol-Perales',contents='Contents',start='Start here',rules='01 / QUICKSTART RULES',gm='02 / GAME MASTER ONLY',aid='03 / PRINTABLE PLAY AIDS',stop='Players: stop here unless your GM asks you to continue. The following pages reveal the mystery and its solution.',first='Your first session',first_steps=['Read the Quickstart rules. Everyone starts with 10 Health, 0 Mental Load and one set of dice.','The GM reads the scenario premise, the hidden truth, the Main Timeline and the clue table. Choose starter mode for a first game.','Assign investigators, draw TU20 → TU00 and gather a few index cards. Use the player briefing to start.'],roles='Ready-to-play roles',who='The scenario supplies four investigator roles: Alice (medical), Bob (logistics), Charlie (technical), Dana (social). Give each player a sheet and choose roles appropriate to the group. These are starting roles, not extra mechanical bonuses.',tested='Table test: starter mode was played with two players in about four hours. The advanced version is provided for later play, with an active Time Offender.',print='Print one Investigator Sheet per player. Keep the Rewind lookup and reference at the table. The GM can print the evidence deck and use the case tables in the scenario.',sourcelabel='Source and full documentation',lookup='Rewind lookup — no calculation needed',lookupdesc='Read the target Time Unit (distance from TU00) and the face you rolled. Ignore results larger than the die you spent. The ranges use exact, unrounded Rewind Percentages.',distance='Distance',critical='Critical failure',failure='Partial failure',success='Partial success',criticalsuccess='Critical success',notpossible='—',branch='Branch',event='Event / conflict',merge='Merge at Now',yes='Yes',no='No',chart='Causal dependencies (Fact IDs)',chartnote='The diagram shows dependencies between Facts. The full Conditions and Evidence are listed in the hidden causal table.',timeline='Chronology at a glance',branchledger='Branch ledger',ledgernote='A compact print view of the source GitGraph. The Main Timeline is in the chronology; this table shows events on branches and their merge status.',stats='Statistics',part='Part',gmsection='Game Master preparation',aidtitle='Printable play aids',sheet='Investigator sheet',pagename='Page',source='French is the authoritative design reference. The English edition follows the synchronized French sources.',guidance='Use the starter replay as a worked example, not a script: players choose their own actions. In advanced mode the GM may introduce the Time Offender pressure.',ref='Aids and references'),
 'fr':dict(title='QUICKSTART',scenario='Protocole Fièvre de Verre',edition='ÉDITION PLAYTEST  •  FRANÇAIS',tag='Enquêtez dans le passé. Préservez le présent.',cover='Un livret autonome pour un MJ et 2 à 5 joueurs. Contient le scénario d’initiation original, sa variante avancée et les fiches imprimables.',license='Creative Commons CC0 1.0  •  Alexandre Cabrol-Perales',contents='Sommaire',start='Par où commencer ?',rules='01 / RÈGLES DE DÉMARRAGE',gm='02 / RÉSERVÉ AU MJ',aid='03 / AIDES DE JEU À IMPRIMER',stop='Joueurs : arrêtez-vous ici, sauf indication du MJ. Les pages suivantes révèlent le mystère et sa résolution.',first='Votre première partie',first_steps=['Lisez les règles de démarrage. Chaque personnage commence avec 10 Health, 0 de Charge mentale et un set de dés.','Le MJ lit la prémisse, la vérité cachée, la Main Timeline et la table des indices. Choisissez le mode initiation pour une première partie.','Attribuez les enquêteurs, dessinez TU20 → TU00 et préparez quelques cartes. Lancez la partie avec le briefing des joueurs.'],roles='Rôles prêts à jouer',who='Le scénario propose quatre rôles : Alice (médical), Bob (logistique), Charlie (technique), Dana (social). Donnez une fiche à chaque joueur et choisissez des rôles adaptés au groupe. Ce sont des rôles de départ, sans bonus mécanique supplémentaire.',tested='Test à la table : le mode initiation a été joué à deux joueurs en environ quatre heures. Le mode avancé permet ensuite de jouer avec un Time Offender actif.',print='Imprimez une fiche Investigator par joueur. Gardez l’abaque et le mémo à la table. Le MJ peut imprimer le paquet d’indices et utiliser les tables du scénario.',sourcelabel='Sources et documentation complète',lookup='Abaque Rewind — sans calcul',lookupdesc='Repérez la Time Unit cible (distance depuis TU00), puis le résultat du dé lancé. Ignorez les valeurs supérieures au dé dépensé. Les plages utilisent le Rewind Percentage exact, sans arrondi.',distance='Distance',critical='Échec critique',failure='Échec partiel',success='Réussite partielle',criticalsuccess='Réussite critique',notpossible='—',branch='Branch',event='Événement / conflit',merge='Merge au Now',yes='Oui',no='Non',chart='Dépendances causales (ID des Facts)',chartnote='Le schéma représente les dépendances entre Facts. Les Conditions et Evidence détaillées figurent dans la Causal Table cachée.',timeline='Chronologie en un coup d’œil',branchledger='Registre des branches',ledgernote='Version imprimable du GitGraph source. La Main Timeline figure dans la chronologie ; ce tableau présente les événements des branches et leur statut de Merge.',stats='Statistiques',part='Partie',gmsection='Préparation du maître de jeu',aidtitle='Aides de jeu à imprimer',sheet='Fiche Investigator',pagename='Page',source='Version française de référence pour la conception. La traduction anglaise est maintenue en parallèle.',guidance='Utilisez le replay d’initiation comme exemple, pas comme un scénario linéaire imposé : les joueurs décident de leurs actions. Dans le mode avancé, le MJ peut introduire la pression du Time Offender.',ref='Aides et références')}
@@ -61,23 +86,58 @@ class BookDoc(BaseDocTemplate):
     def __init__(self,path,lang):
         self.lang=lang; self.s=STR[lang]; self.section=''; self.bookmarks=set(); self.headingidx=0
         super().__init__(str(path),pagesize=A4,leftMargin=M,rightMargin=M,topMargin=18*mm,bottomMargin=18*mm,
-          title=f'Causality — {self.s["title"]} — {self.s["scenario"]}',author='Alexandre Cabrol-Perales',subject='Quickstart / playtest')
-        self.addPageTemplates([PageTemplate(id='cover',frames=Frame(M,18*mm,FW,H-36*mm,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0),onPage=self.cover,autoNextPageTemplate='normal'),PageTemplate(id='normal',frames=Frame(M,18*mm,FW,H-36*mm,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0),onPage=self.header)])
+          title=f'Causality — {self.s["title"]} — {self.s["scenario"]}',author='Alexandre Cabrol-Perales',subject='Quickstart / playtest',lang=lang)
+        self.lang=lang
+        def frame(): return Frame(M,18*mm,FW,H-36*mm,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0)
+        self.addPageTemplates([
+            PageTemplate(id='cover',frames=frame(),onPage=self.cover,autoNextPageTemplate='normal'),
+            PageTemplate(id='normal',frames=frame(),onPage=self.header),
+            PageTemplate(id='contamination_cover',frames=frame(),onPage=self.scenario_cover,autoNextPageTemplate='contamination'),
+            PageTemplate(id='contamination',frames=frame(),onPage=self.red_header),
+        ])
+        self.revision=''
     def beforeDocument(self):
         self.section=''; self.bookmarks=set(); self.headingidx=0
-    def cover(self,c,d):
-        c.saveState(); c.setFillColor(NAVY); c.rect(0,0,W,H,fill=1,stroke=0)
-        c.setStrokeColor(colors.HexColor('#28506a')); c.setLineWidth(.9)
-        for k in range(7):
-            x=M+k*(FW/6); y=21*mm+((k%3)*7*mm); c.line(x,y,x,64*mm); c.circle(x,y,2.1*mm,fill=0,stroke=1)
-        c.setStrokeColor(CYAN); c.setLineWidth(2); c.line(M,64*mm,W-M,64*mm)
-        for k in range(7): c.circle(M+k*(FW/6),64*mm,1.65*mm,stroke=1,fill=0)
-        c.setFillColor(CYAN); c.setFont('Mono',9); c.drawString(M,70*mm,'TU20'); c.drawRightString(W-M,70*mm,'TU00 / NOW'); c.restoreState()
-    def header(self,c,d):
-        c.saveState(); c.setStrokeColor(LINE); c.setLineWidth(.65); c.line(M,H-13*mm,W-M,H-13*mm)
-        c.setFillColor(TEAL); c.setFont('BodyBold',8); c.drawString(M,H-10.5*mm,'CAUSALITY  /  QUICKSTART')
-        c.setFont('Body',8); c.setFillColor(GRAY); c.drawRightString(W-M,H-10.5*mm,self.section[:52] or self.s['edition'])
-        c.line(M,13*mm,W-M,13*mm); c.setFont('Body',8); c.drawString(M,9*mm,'CC0 1.0  |  '+('Playtest edition' if self.lang=='en' else 'Édition playtest')); c.drawRightString(W-M,9*mm,f'{self.s["pagename"]} {d.page}'); c.restoreState()
+    def _cover_art(self,c,scenario=False):
+        """Use the approved composition without cropping, with a slim editorial footer."""
+        c.saveState();bg=colors.HexColor('#2D0A0E' if scenario else '#081C2D');accent=colors.HexColor('#F1D2CF' if scenario else '#83D7E2');c.setFillColor(bg);c.rect(0,0,W,H,fill=1,stroke=0)
+        path=ART_DIR/('causality-contamination-cover.jpg' if scenario else 'causality-cover.jpg')
+        if not path.is_file():raise FileNotFoundError(f'Approved cover asset is missing: {path}')
+        image=ImageReader(str(path));iw,ih=image.getSize();footer=24*mm;maxw=W-10*mm;maxh=H-footer-4*mm;scale=min(maxw/iw,maxh/ih);dw,dh=iw*scale,ih*scale;x=(W-dw)/2;y=footer+(maxh-dh)/2
+        c.drawImage(image,x,y,width=dw,height=dh,mask='auto');c.setStrokeColor(accent);c.setLineWidth(.65);c.rect(x-.35,y-.35,dw+.7,dh+.7,stroke=1,fill=0)
+        c.setFillColor(accent);c.setFont('BodyBold',16 if scenario else 18);title=self.s['scenario'] if scenario else 'QUICKSTART';c.drawString(10*mm,15.2*mm,title)
+        c.setFont('BodyBold',8.5);right=('RÉSERVÉ AU MJ  •  SPOILERS' if self.lang=='fr' else 'GM ONLY  •  SPOILERS') if scenario else self.s['edition'];c.drawRightString(W-10*mm,15.7*mm,right)
+        c.setFillColor(colors.white);c.setFont('Body',8.4)
+        line=('Scénario original • Initiation et mode avancé' if self.lang=='fr' else 'Original adventure • Starter and advanced modes') if scenario else (('2 à 5 joueurs + MJ  •  '+self.s['scenario']) if self.lang=='fr' else ('2–5 players + GM  •  '+self.s['scenario']))
+        c.drawString(10*mm,10.6*mm,line);c.setFont('Body',7.4);c.drawString(10*mm,5.5*mm,'CC0 1.0  •  Alexandre Cabrol-Perales');c.drawRightString(W-10*mm,5.5*mm,('Sources : ' if self.lang=='fr' else 'Sources: ')+self.revision);c.restoreState()
+    def cover(self,c,d): self._cover_art(c,False)
+    def scenario_cover(self,c,d): self._cover_art(c,True)
+    def _header(self,c,d,contamination=False):
+        pal=CONTAMINATION if contamination else SCIENCE;c.saveState();c.setStrokeColor(pal['line']);c.setLineWidth(.65);c.line(M,H-13*mm,W-M,H-13*mm)
+        c.setFillColor(pal['accent']);c.setFont('BodyBold',8.5);c.drawString(M,H-10.5*mm,'CAUSALITY  /  '+('CONTAMINATION' if contamination else 'QUICKSTART'))
+        c.setFont('Body',8);c.setFillColor(pal['muted']);c.drawRightString(W-M,H-10.5*mm,self.s['scenario'] if contamination else 'Quickstart')
+        # Shared scientific measuring line, with a restrained organic branch motif in Contamination.
+        c.setStrokeColor(pal['accent']);c.setLineWidth(.6)
+        if contamination:
+            y=H-13*mm;x=M+12*mm;path=c.beginPath();path.moveTo(x,y);path.curveTo(x+7,y+3,x+12,y-3,x+18,y);path.curveTo(x+24,y+3,x+28,y-1,x+34,y);c.drawPath(path);c.line(x+12,y,x+17,y+2.7);c.line(x+24,y,x+28,y-2.5)
+        else:
+            for i in range(13):
+                x=M+i*3.2*mm;c.line(x,H-13*mm,x,H-13*mm+(2 if i%4==0 else .9))
+        # A low-ink outer-margin motif reinforces each section without entering the text frame.
+        c.saveState();rx=8*mm;top=H-24*mm;bottom=23*mm;c.setLineWidth(.55)
+        if contamination:
+            c.setStrokeColor(colors.HexColor('#E6C0BD'));path=c.beginPath();path.moveTo(rx,top);path.curveTo(rx-4,top-55,rx+7,top-105,rx,top-160);path.curveTo(rx-5,top-230,rx+5,top-300,rx,top-355);path.curveTo(rx-3,top-415,rx+5,top-495,rx,bottom);c.drawPath(path)
+            for k,yy in enumerate([top-75,top-160,top-270,top-355,top-450]):
+                delta=10 if k%2==0 else -6;branch=c.beginPath();branch.moveTo(rx,yy);branch.curveTo(rx+delta/2,yy-5,rx+delta,yy-15,rx+delta,yy-26);c.drawPath(branch)
+        else:
+            c.setStrokeColor(colors.HexColor('#CFE4E8'));c.line(rx,top,rx,bottom)
+            for k in range(21):
+                yy=top-k*(top-bottom)/20;c.line(rx,yy,rx+(7 if k%5==0 else 3.5),yy)
+            c.setFillColor(colors.HexColor('#CFE4E8'));c.circle(rx,top,1.8,stroke=0,fill=1);c.rect(rx-1.6,bottom-1.6,3.2,3.2,stroke=0,fill=1)
+        c.restoreState()
+        c.setStrokeColor(pal['line']);c.line(M,13*mm,W-M,13*mm);c.setFont('Body',8);c.setFillColor(pal['muted']);c.drawString(M,9*mm,'CC0 1.0  |  '+('Playtest edition' if self.lang=='en' else 'Édition playtest'));c.drawRightString(W-M,9*mm,f'{self.s["pagename"]} {d.page}');c.restoreState()
+    def header(self,c,d):self._header(c,d,False)
+    def red_header(self,c,d):self._header(c,d,True)
     def afterFlowable(self,f):
         if getattr(f,'toc_level',None) is not None:
             key=f.bookmark; title=f.getPlainText(); level=f.toc_level
@@ -128,9 +188,9 @@ def table(rows,header=True,width=FW,cell_size='cell',sheet=False):
     if n==2 and max(weights)/min(weights)>1.5: weights=[max(w,12) for w in weights]
     widths=[width*w/sum(weights) for w in weights]
     tab=LongTable(data,colWidths=widths,repeatRows=1 if header else 0,hAlign='LEFT',splitByRow=1,spaceAfter=8)
-    ts=[('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),4.5 if not sheet else 3),('BOTTOMPADDING',(0,0),(-1,-1),4.5 if not sheet else 3),('LINEBELOW',(0,0),(-1,0),.5,TEAL),('LINEBELOW',(0,1),(-1,-1),.3,LINE)]
-    if header: ts += [('BACKGROUND',(0,0),(-1,0),NAVY),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,PALE])]
-    else: ts += [('ROWBACKGROUNDS',(0,0),(-1,-1),[colors.white,PALE])]
+    ts=[('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),5),('RIGHTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),4.5 if not sheet else 3),('BOTTOMPADDING',(0,0),(-1,-1),4.5 if not sheet else 3),('LINEBELOW',(0,0),(-1,0),.5,ACTIVE_THEME['accent']),('LINEBELOW',(0,1),(-1,-1),.3,ACTIVE_THEME['line'])]
+    if header: ts += [('BACKGROUND',(0,0),(-1,0),ACTIVE_THEME['dark']),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,ACTIVE_THEME['pale']])]
+    else: ts += [('ROWBACKGROUNDS',(0,0),(-1,-1),[colors.white,ACTIVE_THEME['pale']])]
     tab.setStyle(TableStyle(ts)); return tab
 
 def table_blocks(e,base,lang,sheet=False):
@@ -163,6 +223,8 @@ def raw_code(s):
 style('diagram',fontSize=9.1,leading=12,spaceAfter=0,spaceBefore=0)
 style('diagramSmall',fontSize=8.1,leading=10.4,spaceAfter=0,spaceBefore=0)
 style('diagramTitle',fontName='BodyBold',fontSize=10.5,leading=13,textColor=NAVY,spaceAfter=0)
+for _key in ('diagram','diagramSmall','diagramTitle'):
+    BASE_ST[_key]=ST[_key]; RED_ST[_key]=ST[_key]
 
 DIAG={
  'en':dict(git='GitGraph',starter='Starter scenario — GitGraph',advanced='Complete scenario — GitGraph',timeline='Main Timeline — complete flow diagram',causal='Causal Table — complete dependency diagrams',legend='Read from top to bottom. Main is the left lane. Each colored lane begins at its branch point; a white circle marks a merge to Main, and a square identifies the Now. The numbered panels continue the same graph.',continuefrom='Continued from previous panel',continueon='Continues on next panel',open='Unmerged lanes at the Now',branchledger='Branch ledger — supplementary view',condition='Condition',fact='Fact',evidence='Evidence',incoming='Incoming dependencies',fromfact='From',causalintro='Every C, F and E node and every dependency arrow from the source Mermaid graph is shown. Incoming Fact references connect the panels.',chronointro='The full 21-node scenario chronology, from TU20 down to the Now. The chronological table gives the dates and GM notes.',quickold='Oldest',quicknow='Now',quickscale='20 atomic earlier states',gm='GM ONLY'),
@@ -463,7 +525,7 @@ def parse_doc(path,lang,temp,skip_h1=False,sheet=False):
         if tag=='table': out.extend(table_blocks(e,path,lang,sheet));continue
         if tag=='blockquote': out.extend(box([markup(x,path,lang) for x in e.xpath('./p')]));continue
         if tag=='hr':
-            if not sheet:out.append(HRFlowable(width='100%',thickness=.4,color=LINE,spaceBefore=2,spaceAfter=4))
+            if not sheet:out.append(HRFlowable(width='100%',thickness=.4,color=ACTIVE_THEME['line'],spaceBefore=2,spaceAfter=4))
             continue
         if tag=='pre':
             code=e.text_content(); classes=' '.join([e.get('class','')]+[x.get('class','') for x in e.xpath('./code')]);
@@ -514,7 +576,7 @@ def printable_handouts(path,lang):
                 row.append([P(escape(id),'label'),P(escape(body),'card')])
             if len(row)<2:row.append(P(' '))
             data.append(row)
-        t=Table(data,colWidths=[FW/2]*2,rowHeights=[40*mm]*len(data),hAlign='LEFT');t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),10),('RIGHTPADDING',(0,0),(-1,-1),10),('TOPPADDING',(0,0),(-1,-1),9),('BOTTOMPADDING',(0,0),(-1,-1),8),('GRID',(0,0),(-1,-1),.6,LINE),('ROWBACKGROUNDS',(0,0),(-1,-1),[colors.white,PALE])]))
+        t=Table(data,colWidths=[FW/2]*2,rowHeights=[40*mm]*len(data),hAlign='LEFT');t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),10),('RIGHTPADDING',(0,0),(-1,-1),10),('TOPPADDING',(0,0),(-1,-1),9),('BOTTOMPADDING',(0,0),(-1,-1),8),('GRID',(0,0),(-1,-1),.6,ACTIVE_THEME['line']),('ROWBACKGROUNDS',(0,0),(-1,-1),[colors.white,ACTIVE_THEME['pale']])]))
         out.append(t)
     return out
 
@@ -559,22 +621,26 @@ def investigator_booklets(path,lang):
     return out
 
 def make(lang,outdir):
-    s=STR[lang]
+    set_theme('science');s=STR[lang]
     if lang=='en': quick=ROOT/'docs/quickstart.md'; scenario=ROOT/'docs/scenarios/glass-fever-protocol-gm-prep.md'; sheet=ROOT/'docs/investigator-sheet.md'
     else:quick=ROOT/'i18n/fr/quickstart.md';scenario=ROOT/'i18n/fr/scenarios/protocole-fievre-de-verre-preparation-mj.md';sheet=ROOT/'i18n/fr/fiche-investigator.md'
     # Use a single standalone PDF per language; the existing Markdown files remain the sources.
     f=outdir/f'Causality-Quickstart-{lang.upper()}.pdf'; doc=BookDoc(f,lang)
-    revision=hashlib.sha256(b'\n'.join(x.read_bytes() for x in (quick,scenario,sheet))).hexdigest()[:12]
-    story=[Spacer(1,29*mm),P('CAUSALITY','cover_title'),P(s['title'],'cover_sub'),P(escape(s['scenario']),'cover_sub'),Spacer(1,6*mm),P(escape(s['tag']),'cover_body'),P(escape(s['cover']),'cover_body'),Spacer(1,66*mm),P(escape(s['edition']),'cover_body'),P(escape(s['license']),'cover_body'),P(('Source fingerprint: ' if lang=='en' else 'Empreinte des sources : ')+escape(revision),'cover_meta'),PageBreak()]
+    visual_guide=ROOT/('docs/visual-style.md' if lang=='en' else 'i18n/fr/charte-visuelle.md')
+    revision=hashlib.sha256(b'\n'.join(x.read_bytes() for x in (quick,scenario,sheet,visual_guide,ART_DIR/'causality-cover.jpg',ART_DIR/'causality-contamination-cover.jpg'))).hexdigest()[:12]
+    doc.revision=revision;story=[Spacer(1,1),PageBreak()]
     story.append(P(escape(s['contents']),'h1')); toc=TableOfContents();toc.levelStyles=[ST['toc0'],ST['toc1']];toc.dotsMinLevel=0;story.extend([toc,PageBreak()])
     story.extend([heading(s['start'],1,'start'),P(escape(s['first']),'h2')])
     for j,t in enumerate(s['first_steps'],1):story.append(P(f'{j}. '+escape(t),'bullet'))
     story.extend([P(escape(s['roles']),'h2'),P(escape(s['who'])),P(escape(s['tested'])),P(escape(s['print'])),P(escape(s['source'])),P(f'<a href="https://github.com/acabrol/causality" color="#156b73">{escape(s["sourcelabel"])}: github.com/acabrol/causality</a>','small'),PageBreak()])
     with tempfile.TemporaryDirectory() as tmp:
-        story.extend([P(s['rules'],'label'),heading('Quickstart',1,'quickstart')]);story.extend(parse_doc(quick,lang,tmp,skip_h1=True));story.append(PageBreak())
-        story.extend([P(s['gm'],'label'),heading(s['scenario'],1,'scenario'),P('<b>'+escape(s['stop'])+'</b>','body'),P(escape(s['guidance']),'body'),HRFlowable(width='100%',thickness=1,color=AMBER,spaceBefore=5,spaceAfter=8)])
-        story.extend(parse_doc(scenario,lang,tmp,skip_h1=True));story.append(PageBreak())
-        story.extend([P(s['aid'],'label'),heading(s['aidtitle'],1,'play-aids')]);story.extend(rewind_lookup(lang));story.extend(investigator_booklets(sheet,lang));story.extend(printable_handouts(scenario,lang))
+        story.extend([P(s['rules'],'label'),heading('Quickstart',1,'quickstart')]);story.extend(parse_doc(quick,lang,tmp,skip_h1=True));story.extend([NextPageTemplate('contamination_cover'),PageBreak(),Spacer(1,1),PageBreak()])
+        set_theme('contamination')
+        story.extend([P(s['gm'],'label'),heading(s['scenario'],1,'scenario'),P(escape(s['stop']),'gmnotice'),P(escape(s['guidance']),'body'),HRFlowable(width='100%',thickness=1,color=CONTAMINATION['accent'],spaceBefore=5,spaceAfter=8)])
+        story.extend(parse_doc(scenario,lang,tmp,skip_h1=True));story.extend([NextPageTemplate('normal'),PageBreak()]);set_theme('science')
+        story.extend([P(s['aid'],'label'),heading(s['aidtitle'],1,'play-aids')]);story.extend(rewind_lookup(lang));story.extend(investigator_booklets(sheet,lang))
+        # The handout function begins with a page break. Switch to the red template for scenario-specific material.
+        story.append(NextPageTemplate('contamination'));set_theme('contamination');story.extend(printable_handouts(scenario,lang));set_theme('science')
         doc.multiBuild(story,maxPasses=5)
     print(f)
 

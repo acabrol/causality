@@ -42,6 +42,7 @@ French support page: [Support linguistique](./fr/support-linguistique.md).
 | [`docs/scenarios/public-record-trap-gm-prep.md`](../docs/scenarios/public-record-trap-gm-prep.md) | [`i18n/fr/scenarios/piege-des-archives-publiques-preparation-mj.md`](../i18n/fr/scenarios/piege-des-archives-publiques-preparation-mj.md) |
 | [`docs/notebooklm-presentation-source.md`](../docs/notebooklm-presentation-source.md) | [`i18n/fr/source-notebooklm-presentation.md`](../i18n/fr/source-notebooklm-presentation.md) |
 | [`docs/presentation-source.md`](../docs/presentation-source.md) | [`i18n/fr/source-presentation.md`](../i18n/fr/source-presentation.md) |
+| [`docs/visual-style.md`](../docs/visual-style.md) | [`i18n/fr/charte-visuelle.md`](../i18n/fr/charte-visuelle.md) |
 | [`docs/notebooklm-confidential-appendix.md`](../docs/notebooklm-confidential-appendix.md) | [`i18n/fr/source-notebooklm-annexe-confidentielle.md`](../i18n/fr/source-notebooklm-annexe-confidentielle.md) |
 | [`docs/abacus/README.md`](../docs/abacus/README.md) | [`i18n/fr/abaques/README.md`](../i18n/fr/abaques/README.md) |
 | [`i18n/README.md`](../i18n/README.md) | [`i18n/fr/support-linguistique.md`](../i18n/fr/support-linguistique.md) |
@@ -70,3 +71,5 @@ For synchronization, compare both versions before merging a rules or scenario up
 This records the documentation comparison, not a claim that the game has been fully playtested. When modifying the French source, synchronize its English counterpart before publication. If the documents disagree, the French design reference takes precedence.
 
 **Turn and table update (December 28, 2026):** French and English Quickstarts, core rules and Game Master Guides now describe the same turn procedure, the GM’s hidden timeline versus the players’ shared visible Main Timeline, and the recommended board sides and distinct pen colors. The seven source Mermaid blocks per Quickstart/scenario are rendered as vector diagrams in the downloadable PDFs; the two GitGraphs keep their original events and Merge operations.
+
+**Art direction update (December 28, 2026):** The 28th document pair contains the approved French and English visual style guides, which define the Causality and Causality: Contamination identities; the two PDF editions share the same approved cover assets and typography, with distinct interior palettes.

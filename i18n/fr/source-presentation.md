@@ -278,8 +278,8 @@ Lire à voix haute et ajuster au montage ; les plages horaires constituent un gu
 ### Identité visuelle et ton
 
 - **Ambiance :** suspense d'enquête, cohérence fragile, conséquences humaines et découverte collective.
-- **Motif :** cartes d'Evidence et lignes ramifiées convergeant vers un seul Now.
-- **Palette possible :** anthracite, blanc de document chaud, branches cyan et conflits ambre. Associer formes et libellés aux couleurs.
+- **Motif :** la [direction artistique validée](./charte-visuelle.md) associe horloges-dominos, mesure scientifique, System de laboratoire, cartes d’Evidence et lignes ramifiées convergeant vers le Now ; pour Contamination, transmission virale entre silhouettes humaines de plus en plus mutées.
+- **Palettes validées :** bleu nuit, cyan glace et titane pour Causality ; rouge sanguin, bordeaux, rose chair et ivoire pour Contamination, avec des repères cyan scientifiques secondaires. Associer formes et libellés aux couleurs.
 - **Typographie :** titres lisibles, texte sobre, étiquettes claires sur les cartes et documents.
 - **Images :** personnes enquêtant à une table, documents, indices fragmentés, concepts du System et des anneaux, atmosphères des scénarios.
 - **Exactitude :** montrer un rejeu causal plutôt qu'une machine de voyage temporel physique. Identifier les maquettes et composants proposés. Utiliser des créations originales ou des ressources aux autorisations documentées ; les inspirations tierces ne sont pas des ressources visuelles disponibles.

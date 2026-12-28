@@ -278,8 +278,8 @@ Read aloud and adjust timing during production; the time ranges are an editing g
 ### Visual identity and tone
 
 - **Mood:** investigative suspense, fragile coherence, human consequences, and collective discovery.
-- **Visual motif:** evidence cards and branching lines converging toward one Now.
-- **Candidate palette:** deep charcoal, warm document white, cyan branches, amber conflicts. Use labels and shapes as well as color.
+- **Visual motif:** the [approved art direction](./visual-style.md) combines domino clocks, scientific measurement, a laboratory System, evidence cards and branching lines converging toward one Now; for Contamination, viral transmission through gradually mutating human silhouettes.
+- **Approved palettes:** midnight blue, ice cyan and titanium for Causality; deep blood red, burgundy, flesh pink and ivory for Contamination, with secondary cyan scientific marks. Use labels and shapes as well as color.
 - **Typography:** strong readable headlines, restrained body text, and clear labels on maps and records.
 - **Imagery:** people investigating around a table, documents, fractured evidence, System/ring concepts, and scenario atmospheres.
 - **Accuracy:** depict causal replay rather than a physical time machine. Label mockups and proposed components. Use original artwork or assets with documented permissions; third-party inspirations are not presentation assets.

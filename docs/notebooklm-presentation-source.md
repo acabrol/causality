@@ -427,11 +427,11 @@ For players, emphasize slides 1 to 5. For publishers, develop the deliverables a
 
 ## 15. Proposed Visual and Sound Direction
 
-**Status: creative directions; no final graphic identity is established.**
+**Status:** the [approved visual direction](./visual-style.md) now defines both identities; sound suggestions remain creative proposals.
 
-The visual identity may combine documentary investigation and fragile glass: clinical files, archival ink, cold light, seals, crystalline surfaces, and lines connecting facts. Toulouse must remain the explicit narrative anchor. The System can evoke a quantum computer combined with a micro black hole; the Causality Gate is arranged around a readable Main Timeline and Branches converging toward the Now. Dice or dark-energy capsules make the limited resource visible.
+Causality uses domino clocks, scientific measurement, equations and a futuristic laboratory with a quantum computer and micro black hole. Contamination uses human silhouettes spreading viral contamination like dominoes, progressing into uncontrolled organic aberrations; Glass Fever introduces translucent crystal growth within pulmonary tissue. Keep Toulouse as the explicit narrative anchor. The Main Timeline, Branches, causal arrows and time scales are the shared visual vocabulary.
 
-Suggested palette: paper ivory, midnight blue, pale cyan; amber for an open branch, red for conflict, restrained green for a successful integration. The causal map should remain readable with few points on screen, even though the full game uses twenty.
+Palette: midnight blue, cyan and titanium for Causality; blood red, burgundy, flesh pink and ivory for Contamination, with secondary scientific cyan. Keep existing functional colors and labels in causal maps. The causal map should remain readable with few points on screen, even though the full game uses twenty.
 
 For video, breathing, paper, dice, and glass sounds can support restrained narration. Pacing follows catastrophe, doubt, opportunity to act, cost, decision.
 

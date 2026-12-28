@@ -71,6 +71,8 @@ Causality is inspired by [Continuum: Roleplaying in the Yet](http://www.aetherco
 
 ## Documentation
 
+- [Art direction — Causality and Contamination](./docs/visual-style.md): approved concept covers, palettes, graphic vocabulary, and PDF layout rules.
+
 - [Universe and System](./docs/universe-and-system.md): general causality, reversibility, Causality Gate, dark-energy capsules, and cognitive load.
 - [NotebookLM Source — Glass Fever Protocol](./docs/notebooklm-presentation-source.md): English source for presentations to publishers, investors, and players, led by [Glass Fever Protocol](./docs/scenarios/glass-fever-protocol-gm-prep.md), with teaser copy and spoiler-free generation prompts.
 - [Confidential NotebookLM Appendix](./docs/notebooklm-confidential-appendix.md): scenario secrets and editorial review points for GM or publishing work; exclude from public presentations.

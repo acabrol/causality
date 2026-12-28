@@ -71,6 +71,8 @@ Causality est inspire de [Continuum: Roleplaying in the Yet](http://www.aetherco
 
 ## Documentation
 
+- [Direction artistique — Causality et Contamination](./charte-visuelle.md) : visuels validés, palettes, vocabulaire graphique et mise en page des PDF.
+
 - [Univers et System](./univers-et-system.md) : causalité générale, réversibilité, Causality Gate, capsules d’énergie noire et charge cognitive.
 - [Source NotebookLM — Protocole Fièvre de Verre](./source-notebooklm-presentation.md) : dossier en français pour une présentation aux éditeurs, investisseurs et joueurs, avec [Fièvre de Verre](scenarios/protocole-fievre-de-verre-preparation-mj.md) au premier plan, textes d'accroche et consignes de génération sans révélation.
 - [Annexe confidentielle NotebookLM](./source-notebooklm-annexe-confidentielle.md) : secrets du scénario et points de relecture réservés au travail MJ ou éditorial ; à exclure d'une présentation publique.
