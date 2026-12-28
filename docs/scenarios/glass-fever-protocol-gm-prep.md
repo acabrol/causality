@@ -226,11 +226,11 @@ L.C.L.B forms around Malo Keravec, a vegetarian activist in his thirties and a f
 
 Ines Valcay joins first out of conviction, then stays because of her attachment to Malo. She is 25, knows his manipulations, and no longer has illusions about him, but still loves him enough to protect the group when the archives start blaming it. Lila Nouri arrives later, younger and still a student, drawn to Malo's rhetoric and the romantic image of the movement. Basile Ferran completes the core: quiet, intelligent, used to being alone and ignored, and willing to accept too much because L.C.L.B is the first group that gives him a place.
 
-Their first visible action happens in Time Unit 18: they raid a downtown Toulouse pet shop and release every caged animal. The action gives the group a public identity, surveillance footage, tracts, and an activist signature. It creates no pathogen link, but it prepares the confusion that later makes blame against L.C.L.B credible.
+Their first visible action happens in [TU18](#tu18): they raid a downtown Toulouse pet shop and release every caged animal. The action gives the group a public identity, surveillance footage, tracts, and an activist signature. It creates no pathogen link, but it prepares the confusion that later makes blame against L.C.L.B credible.
 
 ## Contamination Risk
 
-When an Investigator enters a Time Unit where the Glass Fever is known to be present, the GM asks for a contamination test with the percentile d10. In this scenario, that mainly applies to Time Units 10, 9, 8, 6, 4, and 3. The GM can also apply it to Time Units 7, 5, 2, or the Now if the scene directly exposes the character to an open infectious zone, patient, sample, or contaminated ampoules.
+When an Investigator enters a Time Unit where the Glass Fever is known to be present, the GM asks for a contamination test with the percentile d10. In this scenario, that mainly applies to [TU10](#tu10), [TU09](#tu09), [TU08](#tu08), [TU06](#tu06), [TU04](#tu04), and [TU03](#tu03). The GM can also apply it to [TU07](#tu07), [TU05](#tu05), [TU02](#tu02), or the Now if the scene directly exposes the character to an open infectious zone, patient, sample, or contaminated ampoules.
 
 Use the threshold according to exposure:
 
@@ -244,7 +244,7 @@ The character's Mental Load is subtracted from the raw percentile result, as wit
 
 As long as an Investigator is contaminated, they must make a health test with the percentile d10 for every significant action. The threshold is normally average `50`, or hard `70` for physical action, flight, combat, a contaminated atmosphere, or sample handling. On failure, the disease impacts Health: the GM rolls `d4` damage, or `d6` if the action was difficult or violent.
 
-If a contaminated Investigator returns to a Time Unit where the disease is not present, especially Time Units 20 through 11, every meaningful encounter with an unprotected person requires a transmission test with the percentile d10. Use easy `20` for a short interaction, average `50` for close conversation or an enclosed space, and hard `70` for physical, medical, or prolonged contact. On failure, the encountered person is contaminated and the GM notes **Anachronistic infection** as a branch conflict. If that infection affects a key NPC or remains unresolved at Merge, it becomes a Major Conflict because the Investigators introduced Glass Fever before its origin chain.
+If a contaminated Investigator returns to a Time Unit where the disease is not present, especially [TU20](#tu20) through [TU11](#tu11), every meaningful encounter with an unprotected person requires a transmission test with the percentile d10. Use easy `20` for a short interaction, average `50` for close conversation or an enclosed space, and hard `70` for physical, medical, or prolonged contact. On failure, the encountered person is contaminated and the GM notes **Anachronistic infection** as a branch conflict. If that infection affects a key NPC or remains unresolved at Merge, it becomes a Major Conflict because the Investigators introduced Glass Fever before its origin chain.
 
 ## Doctor Voss as Time Offender
 
@@ -264,8 +264,6 @@ Voss has one single-use **Counter-System Rewind Dice** set: d4, d6, d8, d10, d12
 | Identify an Investigator | Add public security pressure. | Watchlist entry. |
 
 ## Rewind Dice Trackers
-
-Use these tables during play. Mark a die as spent immediately when an Investigator or Time Offender opens a Branched Timeline with it.
 
 | Investigator | d4 | d6 | d8 | d10 | d12 | d20 |
 |---|---|---|---|---|---|---|
@@ -296,7 +294,7 @@ Use this version first when teaching the scenario. Voss is only the historical s
 
 **GM turn.** The GM states the visible dependencies: the cargo route must be proven before Voss can be connected to the outbreak, and clinic samples must be preserved before a cure-grade Evidence chain can survive into the Now.
 
-**Alice turn.** Alice spends her d12 to target Time Unit `11`. Forced teaching value: `d12 -> 8`, so `r = 72.73%`: partial success. Consequence `d10 -> 4`: wrong entry point. Alice enters the study office instead of the logistics terminal, but still proves Voss signed the medical shipment authorization. The sampling appendix points back to a Time Unit `17` protocol compatible with the first strain. The branch stays open until another Investigator confirms the sample chain. Alice has one non-Merged branch: `30` Mental Load.
+**Alice turn.** Alice spends her d12 to target Time Unit `11`. Forced teaching value: `d12 -> 8`, so `r = 72.73%`: partial success. Consequence `d10 -> 4`: wrong entry point. Alice enters the study office instead of the logistics terminal, but still proves Voss signed the medical shipment authorization. The sampling appendix points back to a [TU17](#tu17) protocol compatible with the first strain. The branch stays open until another Investigator confirms the sample chain. Alice has one non-Merged branch: `30` Mental Load.
 
 **Bob turn.** Bob tries to resolve his logistics security Minor Conflict at easy difficulty. His current Mental Load is `50`, so forced percentile `70` gives a final result of `70 - 50 = 20`, meeting the easy threshold `20`: success. The security report becomes an anonymous maintenance alert, Bob's branch merges, and Bob returns to `0` Mental Load.
 
@@ -405,7 +403,7 @@ Use this version after the starter replay. It intentionally demonstrates the ful
 
 **GM turn.** Voss notices the System pressure around the Toulouse cargo line and becomes **Alerted**. He does not know any Investigator identity yet, so he takes no targeted Counter-System action.
 
-**Alice turn.** Alice spends her d12 to target Time Unit `11`. Forced teaching value: `d12 -> 9`, so `r = 81.82%`: critical success. She proves Voss signed the medical shipment, that the signature depends on the lung study permit, and that the sampling appendix points to the strain protocol created in Time Unit `17`. Alice merges her intake and shipment branches because they now preserve the origin chain. Alice returns to `0` Mental Load.
+**Alice turn.** Alice spends her d12 to target Time Unit `11`. Forced teaching value: `d12 -> 9`, so `r = 81.82%`: critical success. She proves Voss signed the medical shipment, that the signature depends on the lung study permit, and that the sampling appendix points to the strain protocol created in [TU17](#tu17). Alice merges her intake and shipment branches. Alice returns to `0` Mental Load.
 
 **Bob turn.** Bob spends his d20 to target Time Unit `15`. Forced teaching value: `d20 -> 9`, so `r = 60%`: partial success. Consequence `d10 -> 10`: Major Conflict. Bob proves the cargo route, but his first action makes the authorities classify L.C.L.B as a pathogen-smuggling group because the R&D lab vandalism is attached to the same lung study. The branch cannot merge until another cause clears L.C.L.B. Bob has one non-Merged branch and one unresolved Major Conflict: `30 + 40 = 70` Mental Load.
 
@@ -417,7 +415,7 @@ Use this version after the starter replay. It intentionally demonstrates the ful
 
 **Alice turn.** Alice spends her d8 to target Time Unit `8`. Forced teaching value: `d8 -> 5`, so `r = 62.5%`: partial success. Consequence `d10 -> 4`: wrong entry point. Alice enters the clinic after the sample freezer alarm, but she still proves that Ren Arco preserved crystalline tissue. TU8 contains known clinical exposure: average contamination test, forced percentile `80`, success. Alice has one non-Merged branch: `30` Mental Load.
 
-**Bob turn.** Bob spends his d10 to target Time Unit `9`. Forced teaching value: `d10 -> 9`, so `r = 100%`: critical success. Bob proves the emergency closure chain and creates a lawful reason why the sample room remained sealed. TU9 is under emergency closure: easy contamination test with precautions, forced percentile `60`, success. This supports Alice's clinic branch but does not yet resolve Charlie's camera conflict. Bob's branch merges and he stays at `0` Mental Load.
+**Bob turn.** Bob spends his d10 to target Time Unit `9`. Forced teaching value: `d10 -> 9`, so `r = 100%`: critical success. Bob proves the emergency closure chain and creates a lawful reason why the sample room remained sealed. TU9 is under emergency closure: easy contamination test with precautions, forced percentile `60`, success. Bob's branch merges and he stays at `0` Mental Load.
 
 **Charlie turn.** Charlie attempts to resolve the clinic camera Minor Conflict at average difficulty. His current Mental Load is `50`, so forced percentile `40` gives a final result of `40 - 50 = -10`, below the average threshold `50`: failure. The camera still identifies him, his branch cannot merge, and Charlie remains at `50` Mental Load.
 
@@ -530,7 +528,7 @@ gitGraph LR:
 | Alice | 100 | 10 | d20, d12, d8, d6 | 0 | Voss's daughter; madness after reaching 100 Mental Load during the sample conflict. |
 | Bob | 0 | 6 | d12, d20, d10, d4 | 0 | Resolves L.C.L.B Major Conflict and creates replacement sample Evidence. |
 | Charlie | 0 | 10 | d10, d12 | 0 | Resolves the clinic-camera Minor Conflict and merges timestamp proof. |
-| Dana | 0 | 10 | d8, d20, d10 | 0 | Clears L.C.L.B, defeats Voss's frame, and proves the final route. |
+| Dana | 0 | 10 | d8, d20, d10 | 0 | Clears L.C.L.B by distinguishing anti-animal-experimentation vandalism from the pathogen, defeats Voss's frame, and proves the final route. |
 
 ### Complete Player Statistics
 
