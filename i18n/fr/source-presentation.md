@@ -104,7 +104,7 @@ La Main Timeline établit qu'un laboratoire a explosé. Un Investigator ouvre un
 
 **La question dramatique :** que ferez-vous de la vérité si vos actions menacent la réalité que vous devez préserver ?
 
-Exemple adapté des [exemples de règles](../../docs/game-design.md#27-short-example). Les règles permettent aussi un Now accepté cohérent ; le pitch ne doit pas laisser entendre que chaque détail secondaire est définitivement immuable.
+Exemple adapté des [exemples de règles](./causalite-jeu-de-role.md#26-exemple-synthétique). Les règles permettent aussi un Now accepté cohérent ; le pitch ne doit pas laisser entendre que chaque détail secondaire est définitivement immuable.
 
 ## 5. Ce qui distingue l'expérience
 
