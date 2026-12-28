@@ -219,3 +219,9 @@ Les compétences débloquées peuvent augmenter Health maximale, améliorer les 
 - Vérifier le combat rapide actuel (attaque acceptée par la fiction, jet de dégâts uniquement) et le rôle de Capteur/Effecteur, en privilégiant la rapidité.
 - Prévoir une fiche universelle utilisant les modificateurs permanents pré-calculés à la création ; le module d'univers fournit les capacités particulières. Préserver une expérience Quickstart simple.
 - Normaliser les bonus, malus, coûts et seuils après inventaire des modules. Mesurer temps de résolution, décisions utiles, charge des joueurs et du MJ, équilibre et accessibilité par playtest.
+
+## Session 0 — premières observations à la table
+
+Le premier playtest à deux Investigators utilisait une timeline cachée manuscrite du MJ, un plateau partagé séparé de 20 TU avec numérotation dans les deux orientations, et des notes personnelles pour les deux personnages. Le MJ écrivait au graphite ; les joueurs utilisaient le rouge et le bleu/jaune, ce qui montre qu’un même propriétaire peut utiliser plusieurs couleurs si l’identifiant de Branch reste clair. Les feuilles personnelles contenaient profession, santé, indices et inventaire, dont les dépenses et les objets acquis. Ces observations ont guidé les plateaux imprimables et le suivi des Investigators du Quickstart.
+
+Les premières feuilles indiquaient également une jauge de Volonté et des annotations de +20 % liées aux professions. Ce sont des observations historiques de playtest, ni un nouveau bonus général ni un remplacement de la formule publiée de Charge mentale. Indiquer explicitement tout modificateur propre au scénario et le valider avec le MJ. Évaluer ces options lors de sessions ultérieures avant de modifier les règles fondamentales.

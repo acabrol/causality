@@ -59,6 +59,15 @@ Draw one line for the Main Timeline that everyone can see. The GM sits on one si
 - **Players' side:** players write their own elements (facts they establish, clues they discover, and consequences of their interventions) on their side of the line. They also draw and annotate their Branched Timelines there.
 - **A different pen color for each participant:** we recommend that the GM and each player have their own color. This makes it immediately clear who wrote or changed what, where, and when. Initials may also be added to make black-and-white copies easier to read.
 
+**Table setup (based on the first playtest).** Use writable paper, ideally two landscape A4 sheets joined at TU10, or one large sheet. Label every Time Unit on both sides of the line in opposite orientations so everyone can read the same Time Unit from their seat. Leave writing and drawing space on both sides.
+
+- The GM uses an ordinary graphite pencil for the facts and clues they reveal at the appropriate TU. The hidden timeline stays on a separate sheet out of the players’ sight.
+- Each player chooses a base color and writes their initials at the origin of a Branch. Secondary colors are fine (for example blue and yellow for one player) as long as each Branch has an ID and a clear legend. Red, blue, yellow and graphite have no mechanical meaning.
+- Draw a Branch from the chosen TU toward the Now; record its events, clues and interventions on that Branch. If it stays open or fails, retain the trace. Transfer Branch facts to the Main Timeline only after the GM confirms the Merge.
+- Record evidence with its reference, TU and origin (Main or Branch ID). Separate hypotheses from confirmed facts; do not confuse a discovered clue with a conclusion. Record resources, acquired or spent objects, injuries and evidence on the personal sheet.
+
+The Quickstart PDF includes blank printable boards (shared Main Timeline and hidden GM timeline, two sheets each) and a personal evidence and inventory log. Tracking marks and symbols are play aids, not new rules.
+
 ```mermaid
 flowchart TD
   B01["GM's side<br/>Elements revealed by the GM"] --> B02["Main Timeline visible to everyone<br/>TU20 → TU00 / Now"]

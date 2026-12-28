@@ -9,7 +9,9 @@ Imprimez une fiche par joueur. Suivez la Charge mentale a la fin de chaque tour.
 | Champ | Valeur |
 |---|---|
 | **Nom** | |
-| **Role** | |
+| **Rôle / profession** | |
+| **Spécialité / modificateur optionnel (si validé par le MJ)** | |
+| **Couleur(s) / initiales** | |
 | **Scenario** | |
 
 ---
@@ -19,7 +21,7 @@ Imprimez une fiche par joueur. Suivez la Charge mentale a la fin de chaque tour.
 | Ressource | Maximum | Actuel |
 |---|---|---|
 | **Charge mentale** | 100 | 0 |
-| **Health** | 10 | |
+| **Health** | 10 | 10 |
 
 ---
 
@@ -108,6 +110,28 @@ resultat final < seuil : echec
 | Arme letale | d10 |
 
 ---
+
+## Indices et inventaire
+
+Notez le TU et la Main Timeline ou l’ID de Branch d’origine. Un indice ne constitue pas nécessairement un fait confirmé. Cochez confirmé seulement si le MJ l’établit. Gardez les notes confidentielles du personnage à part si nécessaire.
+
+| Indice / référence Evidence | TU / origine | Confirmé ? / notes |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+
+| Inventaire / objet | Quantité ou montant | Acquisition / usage / perte |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
 
 ## Notes
 

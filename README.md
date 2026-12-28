@@ -4,9 +4,11 @@
 
 **[English — Download PDF](https://github.com/acabrol/causality/raw/main/downloads/Causality-Quickstart-EN.pdf)** · **[Français — Télécharger le PDF](https://github.com/acabrol/causality/raw/main/downloads/Causality-Quickstart-FR.pdf)**
 
+[Versioned PDF downloads (GitHub Releases)](https://github.com/acabrol/causality/releases)
+
 [Version française — authoritative design reference](./i18n/fr/README.md)
 
-The standalone booklet includes the rules, Glass Fever Protocol (starter and advanced modes), a clickable contents page, all seven Mermaid diagrams rendered as readable vector graphics (hidden/visible timelines, shared board, turn, Main Timeline, causal graph and two GitGraphs), a Rewind lookup, an Investigator sheet and printable evidence cards. The scenario and evidence cards contain GM-only spoilers. Player briefing and character sheets are marked separately.
+The standalone booklet includes the rules, Glass Fever Protocol (starter and advanced modes), a clickable contents page, all seven Mermaid diagrams rendered as readable vector graphics (hidden/visible timelines, shared board, turn, Main Timeline, causal graph and two GitGraphs), a Rewind lookup, an Investigator sheet, an evidence and inventory log, four printable blank timeline panels and printable evidence cards. The scenario and evidence cards contain GM-only spoilers. Player briefing and character sheets are marked separately.
 
 **Causality is a cooperative causal-investigation tabletop role-playing game for 2 to 5 players and one Game Master.**
 

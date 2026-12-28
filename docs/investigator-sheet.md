@@ -9,7 +9,9 @@ Print one sheet per player. Track Mental Load at the end of each turn.
 | Field | Value |
 |---|---|
 | **Name** | |
-| **Role** | |
+| **Role / profession** | |
+| **Specialty / optional modifier (if approved by GM)** | |
+| **Player color(s) / initials** | |
 | **Scenario** | |
 
 ---
@@ -19,7 +21,7 @@ Print one sheet per player. Track Mental Load at the end of each turn.
 | Resource | Maximum | Current |
 |---|---|---|
 | **Mental Load** | 100 | 0 |
-| **Health** | 10 | |
+| **Health** | 10 | 10 |
 
 ---
 
@@ -108,6 +110,28 @@ final result < threshold: failure
 | Lethal weapon | d10 |
 
 ---
+
+## Evidence and inventory
+
+Record the source TU and Main Timeline or Branch ID. Evidence may be a clue, not a confirmed fact. Tick confirmed only when the GM establishes it. Keep confidential character notes separate when needed.
+
+| Evidence / clue reference | TU / origin | Confirmed? / notes |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+
+| Inventory / item | Quantity or amount | Acquired / used / lost |
+|---|---|---|
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
+| | | |
 
 ## Notes
 

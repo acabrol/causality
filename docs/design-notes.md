@@ -219,3 +219,9 @@ Unlocked abilities may increase maximum Health, improve characteristics or abili
 - Review current fast combat (fictionally accepted attack, damage roll only) and the Sensor/Effector relationship, prioritizing speed.
 - Design a universal sheet with permanent modifiers precomputed at character creation; universe modules supply their own abilities. Preserve a simple Quickstart experience.
 - Normalize bonuses, penalties, costs and thresholds after inventorying the modules. Measure resolution time, meaningful decisions, player and GM workload, balance and accessibility through playtesting.
+
+## Session 0 — first tabletop observations
+
+The initial two-investigator playtest used a handwritten hidden GM timeline, a separate shared 20-TU board with dual-orientation labels, and personal notes for the two characters. The GM wrote in graphite; the players used red and blue/yellow, showing that one owner can use more than one color if the Branch ID stays clear. The personal sheets included profession, health, evidence and inventory, including spending and acquired objects. These observations informed the printable boards and investigator logs in the Quickstart.
+
+The early sheets also recorded a Will/Volonté gauge and profession-specific +20% annotations. These are historical playtest observations, not a new general bonus or a replacement for the published Mental Load formula. Record any scenario-specific modifier explicitly and validate it with the GM. Evaluate these options in subsequent sessions before changing the core rules.
