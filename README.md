@@ -1,8 +1,10 @@
 # Causality
 
-[Version française — authoritative design reference](./i18n/fr/README.md)
+## 📥 Download the free Quickstart PDF
 
-**[Download the Quickstart PDF (English)](./downloads/Causality-Quickstart-EN.pdf)** · **[Télécharger le Quickstart PDF (français)](./downloads/Causality-Quickstart-FR.pdf)**
+**[English — Download PDF](https://github.com/acabrol/causality/raw/main/downloads/Causality-Quickstart-EN.pdf)** · **[Français — Télécharger le PDF](https://github.com/acabrol/causality/raw/main/downloads/Causality-Quickstart-FR.pdf)**
+
+[Version française — authoritative design reference](./i18n/fr/README.md)
 
 The standalone booklet includes the rules, Glass Fever Protocol (starter and advanced modes), a clickable contents page, all seven Mermaid diagrams rendered as readable vector graphics (hidden/visible timelines, shared board, turn, Main Timeline, causal graph and two GitGraphs), a Rewind lookup, an Investigator sheet and printable evidence cards. The scenario and evidence cards contain GM-only spoilers. Player briefing and character sheets are marked separately.
 
