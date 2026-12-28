@@ -40,9 +40,35 @@ oldest                                      latest   present
 
 Time Unit 20 is the oldest prepared causal state. Time Unit 1 is the latest prepared causal state before the present. The Now is Time Unit 0 at the start of the game. Every Time Unit is Atomic: players cannot rewind into a sub-period inside a Time Unit or choose a point between two Time Units. The scenario only defines what each full Time Unit represents: hours, days, years, or centuries.
 
+## Two Timelines
+
+- **GM's hidden timeline**: the GM has the complete reference chronology, including prepared events, facts, their conditions and dependencies, clues, and the scenario's truth. Players do not see it.
+- **Players' visible Main Timeline**: at the start it contains only facts that have already been revealed and confirmed. Players reconstruct it gradually as the GM describes what they perceive or a Merge establishes a new fact. Discovered clues are shared; hypotheses are kept separate from confirmed facts. Players' open Branched Timelines are drawn alongside it.
+
+```mermaid
+flowchart TD
+  H01["GM's hidden timeline<br/>Complete chronology, prepared facts and clues"] --> H02["GM reveals perceptible elements"]
+  H02 --> H03["Players' visible Main Timeline<br/>Only revealed and confirmed facts"]
+```
+
+## One Shared Timeline, Two Sides
+
+Draw one line for the Main Timeline that everyone can see. The GM sits on one side of the line and the players on the other.
+
+- **GM's side:** the GM personally writes the facts, clues, and elements they reveal on their side of the line, at the relevant Time Unit.
+- **Players' side:** players write their own elements (facts they establish, clues they discover, and consequences of their interventions) on their side of the line. They also draw and annotate their Branched Timelines there.
+- **A different pen color for each participant:** we recommend that the GM and each player have their own color. This makes it immediately clear who wrote or changed what, where, and when. Initials may also be added to make black-and-white copies easier to read.
+
+```mermaid
+flowchart TD
+  B01["GM's side<br/>Elements revealed by the GM"] --> B02["Main Timeline visible to everyone<br/>TU20 → TU00 / Now"]
+  B02 --> B03["Players' side<br/>Their elements and Branches"]
+  B03 --> B04["One pen color per participant<br/>GM and each player"]
+```
+
 ## Game Master Prep
 
-Prepare a hidden causal table:
+Prepare the GM’s hidden timeline and a hidden causal table:
 
 | ID | Conditions | Fact | Evidence |
 |---|---|---|---|
@@ -68,25 +94,41 @@ For a first test, all investigators are baseline humans. Adjust only if the scen
 
 ## How a Turn Works
 
-On a turn, a player chooses one action:
+```mermaid
+flowchart TD
+  T01["1. GM describes the situation<br/>Reveals perceptible facts and clues"] --> T02["2. Player chooses an action"]
+  T02 --> T03["A. Jump into the past<br/>From the Now, spend a Rewind Die"]
+  T02 --> T04["B. Merge a Branch<br/>Toward the Now"]
+  T02 --> T05["C. Human action<br/>Here, in the character's place and time"]
+  T03 --> T06["3. GM resolves and describes<br/>Consequences, facts and clues"]
+  T04 --> T06
+  T05 --> T06
+  T06 --> T07["4. Recalculate Mental Load"]
+  T07 --> T08["Next player"]
+  T08 --> T01
+```
 
-1. investigate the current Main Timeline;
-2. open a Branched Timeline from a known Time Unit;
-3. continue a Branched Timeline;
-4. attempt a merge;
-5. work on a conflict.
+On every turn, the Game Master (GM) and the player follow the same loop.
+
+1. **The GM describes the situation.** They state what the character perceives, reveal accessible clues, and add the facts they choose to reveal to the relevant timeline. The hidden chronology and undiscovered facts remain GM-only.
+2. **The player chooses what their character does.** There are three types of action:
+   - **Jump into the past from the Now**: choose a Time Unit and spend a Rewind Die to attempt to open a Branched Timeline.
+   - **Attempt a Merge toward the Now**: integrate the consequences of a Branched Timeline into the Main Timeline.
+   - **Act normally**: any action a human could perform in the place and time where their character is located (observe, move, question someone, search for a clue, attempt to resolve a conflict, etc.).
+3. **The GM resolves the situation.** They apply the rules when needed, describe the consequences and anything the character can now perceive, and update the relevant timeline and clues.
+4. **End the turn.** Recalculate the active character's Mental Load, then move on to the next player.
 
 ### Example Turn
 
-> Alice has 0 Mental Load, 10 Health, and still holds her d8 and d12. The Main Timeline shows a blank at Time Unit 14. Alice decides to open a Branched Timeline on TU14.
+> Alice has 0 Mental Load, 10 Health, and still holds her d8 and d12. The GM describes the case file: the Main Timeline shows a blank at TU14 and clues reveal a timestamp anomaly. Alice decides to jump from the Now to TU14.
 >
-> She spends her **d12** and rolls a **9**. The rewind distance is 14, so the Rewind Percentage is `(9 / 14) x 100 = 64%`: **partial success with a consequence**.
+> She spends her **d12** and rolls a **9**. The rewind distance is 14, so the Rewind Percentage is `(9 / 14) x 100 ≈ 64.29%`: **partial success with a consequence**.
 >
 > The Game Master rolls a **d10** on the negative consequence table and gets **4**: Alice arrives at the right Time Unit, but in the wrong place. She is outside the building instead of inside.
 >
 > Alice describes what her character does: she finds a side entrance and recovers a cargo manifest. The Game Master records the Branched Timeline (owner: Alice, start: TU14, Rewind Die: d12, evidence: cargo manifest, status: open).
 >
-> At the end of her turn, Alice has 1 non-Merged Branched Timeline, 0 major conflicts, and 0 minor conflicts. Her Mental Load is `30 x 1 = 30`.
+> At the end of her turn, Alice has 1 non-Merged Branched Timeline, 0 major conflicts, and 0 minor conflicts. Her Mental Load is `30 x 1 = 30`. The GM describes the result, then the next player takes their turn.
 
 When a player opens a Branched Timeline, they spend and roll a Rewind Die, draw the Branched Timeline from the chosen Time Unit, and describe what their character does in that replayed state.
 

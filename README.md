@@ -4,7 +4,7 @@
 
 **[Download the Quickstart PDF (English)](./downloads/Causality-Quickstart-EN.pdf)** · **[Télécharger le Quickstart PDF (français)](./downloads/Causality-Quickstart-FR.pdf)**
 
-The standalone booklet includes the rules, Glass Fever Protocol (starter and advanced modes), a clickable contents page, a Rewind lookup, an Investigator sheet and printable evidence cards. The scenario and evidence cards contain GM-only spoilers. Player briefing and character sheets are marked separately.
+The standalone booklet includes the rules, Glass Fever Protocol (starter and advanced modes), a clickable contents page, all seven Mermaid diagrams rendered as readable vector graphics (hidden/visible timelines, shared board, turn, Main Timeline, causal graph and two GitGraphs), a Rewind lookup, an Investigator sheet and printable evidence cards. The scenario and evidence cards contain GM-only spoilers. Player briefing and character sheets are marked separately.
 
 **Causality is a cooperative causal-investigation tabletop role-playing game for 2 to 5 players and one Game Master.**
 
@@ -98,6 +98,8 @@ The complete English/French correspondence is listed in [Language Support](./i18
 
 ## Main Loop
 
+This loop describes the investigation as a whole. For the procedure of each turn, see the [Quickstart turn diagram](./docs/quickstart.md#how-a-turn-works).
+
 ```text
 1. Study evidence and the Main Timeline.
 2. Choose an investigation goal.
@@ -118,7 +120,7 @@ The complete English/French correspondence is listed in [Language Support](./i18
 
 ## Build the Quickstart PDFs
 
-The Markdown files remain the sources. To regenerate both PDFs, install Python 3, `reportlab`, `lxml`, Pandoc and DejaVu Sans fonts; Graphviz and PyMuPDF render the causal dependency diagram. Run `python scripts/build_quickstart.py` from a checkout. The result is stored in `downloads/`.
+The Markdown files remain the sources. To regenerate both PDFs, install Python 3, `reportlab`, `lxml`, Pandoc and DejaVu Sans fonts. The builder renders the Markdown diagrams directly as vectors. Run `python scripts/build_quickstart.py` from a checkout. The result is stored in `downloads/`.
 
 ## Contributing
 

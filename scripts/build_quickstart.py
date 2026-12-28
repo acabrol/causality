@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Build the two standalone Causality playtest PDFs from the repository Markdown.
 
-Requirements: Python 3, reportlab, lxml, pandoc; graphviz and PyMuPDF for the
-causal diagram. DejaVu Sans fonts (set CAUSALITY_FONT_DIR if needed).
+Requirements: Python 3, reportlab, lxml, pandoc. All diagrams are drawn
+as vector graphics directly from their Markdown source. DejaVu Sans fonts (set CAUSALITY_FONT_DIR if needed).
 Run from anywhere: python scripts/build_quickstart.py
 """
 from pathlib import Path
-import argparse, html, io, math, os, re, subprocess, tempfile
+import argparse, hashlib, html, io, math, os, re, subprocess, tempfile
 from collections import OrderedDict
 from xml.sax.saxutils import escape
 from lxml import html as lh
@@ -157,55 +157,284 @@ def raw_code(s):
     # Keep source calculations and diagrams with line breaks; allow wrapping on small pages.
     return P('<br/>'.join(escape(l).replace(' ','&nbsp;') for l in s.rstrip().splitlines()),'code')
 
+# Print-native vector diagrams. Source Mermaid remains the single source of truth.
+# The diagram layouts are deliberately paginated for A4 rather than shrinking
+# the very wide original GitGraphs to unreadable sizes.
+style('diagram',fontSize=9.1,leading=12,spaceAfter=0,spaceBefore=0)
+style('diagramSmall',fontSize=8.1,leading=10.4,spaceAfter=0,spaceBefore=0)
+style('diagramTitle',fontName='BodyBold',fontSize=10.5,leading=13,textColor=NAVY,spaceAfter=0)
+
+DIAG={
+ 'en':dict(git='GitGraph',starter='Starter scenario — GitGraph',advanced='Complete scenario — GitGraph',timeline='Main Timeline — complete flow diagram',causal='Causal Table — complete dependency diagrams',legend='Read from top to bottom. Main is the left lane. Each colored lane begins at its branch point; a white circle marks a merge to Main, and a square identifies the Now. The numbered panels continue the same graph.',continuefrom='Continued from previous panel',continueon='Continues on next panel',open='Unmerged lanes at the Now',branchledger='Branch ledger — supplementary view',condition='Condition',fact='Fact',evidence='Evidence',incoming='Incoming dependencies',fromfact='From',causalintro='Every C, F and E node and every dependency arrow from the source Mermaid graph is shown. Incoming Fact references connect the panels.',chronointro='The full 21-node scenario chronology, from TU20 down to the Now. The chronological table gives the dates and GM notes.',quickold='Oldest',quicknow='Now',quickscale='20 atomic earlier states',gm='GM ONLY'),
+ 'fr':dict(git='GitGraph',starter='Scénario d’initiation — GitGraph',advanced='Scénario complet — GitGraph',timeline='Main Timeline — diagramme chronologique complet',causal='Causal Table — diagrammes de dépendances complets',legend='Lire de haut en bas. Main est la voie de gauche. Chaque voie colorée part de son point de branchement ; un cercle blanc marque un Merge vers Main, et un carré identifie le Now. Les panneaux numérotés prolongent le même graphe.',continuefrom='Suite du panneau précédent',continueon='Suite au panneau suivant',open='Branches non Merged au Now',branchledger='Registre des branches — vue complémentaire',condition='Condition',fact='Fact',evidence='Evidence',incoming='Dépendances entrantes',fromfact='Depuis',causalintro='Chaque nœud C, F et E et chaque flèche de dépendance du Mermaid source est représenté. Les références aux Facts entrants relient les panneaux.',chronointro='La chronologie complète des 21 états du scénario, de TU20 au Now. La table chronologique précise les dates et les notes MJ.',quickold='Plus ancien',quicknow='Now',quickscale='20 états antérieurs Atomic',gm='RÉSERVÉ AU MJ')}
+LANE_COLORS={'main':NAVY,'Alice':colors.HexColor('#156b73'),'Bob':colors.HexColor('#b36b25'),'Charlie':colors.HexColor('#714ac2'),'Dana':colors.HexColor('#288454'),'Voss':colors.HexColor('#b43c43')}
+
+def lane_color(name):return LANE_COLORS.get(name.split('_')[0],TEAL)
+def lane_short(name):
+    if name=='main':return 'M'
+    m=re.match(r'(\w+)_TU(\d+)',name)
+    return m.group(1)[0].upper()+m.group(2).zfill(2) if m else name[:4]
+
+def arrow(c,x1,y1,x2,y2,color=GRAY,width=1.1,dash=False):
+    c.saveState();c.setStrokeColor(color);c.setFillColor(color);c.setLineWidth(width)
+    if dash:c.setDash(2.5,2)
+    c.line(x1,y1,x2,y2);angle=math.atan2(y2-y1,x2-x1);a=4.5
+    c.setDash();c.line(x2,y2,x2-a*math.cos(angle-.45),y2-a*math.sin(angle-.45));c.line(x2,y2,x2-a*math.cos(angle+.45),y2-a*math.sin(angle+.45));c.restoreState()
+
+class QuickTimeline(Flowable):
+    def __init__(self,lang): super().__init__();self.lang=lang;self.width=FW;self.height=54
+    def draw(self):
+        c=self.canv;s=DIAG[self.lang];c.setStrokeColor(TEAL);c.setFillColor(TEAL);c.setLineWidth(1.7)
+        labs=['TU20','TU19','TU18','…','TU02','TU01','TU00'];xn=[18+i*(FW-36)/6 for i in range(7)];y=26
+        for i,(x,l) in enumerate(zip(xn,labs)):
+            if i<6:arrow(c,x+6,y,xn[i+1]-6,y,TEAL,1.3)
+            if l=='…': c.setFillColor(GRAY);c.setFont('BodyBold',11);c.drawCentredString(x,y-3,l);continue
+            c.setFillColor(TEAL if i==6 else colors.white);c.setStrokeColor(TEAL);c.setLineWidth(1.3)
+            if i==6:c.rect(x-4,y-4,8,8,stroke=1,fill=1)
+            else:c.circle(x,y,4.2,stroke=1,fill=1)
+            c.setFillColor(NAVY);c.setFont('BodyBold',8);c.drawCentredString(x,y-14,l)
+        c.setFont('Body',8.4);c.setFillColor(GRAY);c.drawString(0,47,s['quickold']);c.drawRightString(FW,47,s['quicknow']);c.drawCentredString(FW/2,47,s['quickscale'])
+
+class ChronologyGraph(Flowable):
+    def __init__(self,labels,edges,lang):
+        super().__init__();self.labels=labels;self.edges=edges;self.lang=lang;self.width=FW;self.row_height=26;self.height=len(labels)*self.row_height+16
+    def draw(self):
+        c=self.canv;x=25;rows=list(self.labels.items());pos={k:self.height-13-i*self.row_height for i,(k,v) in enumerate(rows)}
+        for a,b in self.edges:
+            if a in pos and b in pos:arrow(c,x,pos[a]-4,x,pos[b]+5,TEAL,1.2)
+        for i,(k,label) in enumerate(rows):
+            yy=pos[k];c.setFillColor(PALE if i%2==0 else colors.white);c.roundRect(45,yy-9,FW-46,19,4,fill=1,stroke=0)
+            c.setLineWidth(1.4);c.setStrokeColor(TEAL);c.setFillColor(TEAL if k=='NOW' else colors.white)
+            if k=='NOW':c.rect(x-4.8,yy-4.8,9.6,9.6,fill=1,stroke=1)
+            else:c.circle(x,yy,4.1,stroke=1,fill=1)
+            ss=label.split('\n',1);c.setFillColor(NAVY);c.setFont('BodyBold',9.4);c.drawString(53,yy-3,ss[0]);
+            if len(ss)>1:
+                c.setFont('Body',9.1);c.setFillColor(INK);c.drawString(133,yy-3,ss[1].replace('\n',' '))
+
+class CausalPanel(Flowable):
+    def __init__(self,items,labels,edges,lang):
+        super().__init__();self.items=items;self.labels=labels;self.edges=edges;self.lang=lang;self.width=FW;self.row_height=93;self.height=26+len(items)*self.row_height
+    def draw(self):
+        c=self.canv;d=DIAG[self.lang];gap=17;bw=(FW-2*gap)/3; xs=[0,bw+gap,2*(bw+gap)];col=[colors.HexColor('#e8f4ff'),colors.HexColor('#e0f3e5'),colors.HexColor('#f2eafb')];stroke=[colors.HexColor('#457ca8'),colors.HexColor('#2c8650'),colors.HexColor('#7958ab')]
+        for i,t in enumerate([d['condition'],d['fact'],d['evidence']]):
+            c.setFillColor(stroke[i]);c.setFont('BodyBold',10);c.drawCentredString(xs[i]+bw/2,self.height-11,t)
+        for i,ident in enumerate(self.items):
+            rowtop=self.height-24-i*self.row_height;y=rowtop-77;bh=52
+            cn,fn,en='C'+ident,'F'+ident,'E'+ident
+            incoming=[a for a,b in self.edges if b==cn and a.startswith('F')]
+            # Cross-panel input references are explicit graph nodes, not omitted arrows.
+            if incoming:
+                c.setFillColor(GRAY);c.setFont('Body',7.1);c.drawString(xs[0],rowtop-3,d['fromfact'])
+                bx=xs[0]+38
+                for j,k in enumerate(incoming):
+                    ww=32;c.setStrokeColor(stroke[1]);c.setFillColor(col[1]);c.roundRect(bx+j*40,rowtop-14,ww,13,3,fill=1,stroke=1);c.setFillColor(NAVY);c.setFont('BodyBold',8);c.drawCentredString(bx+j*40+ww/2,rowtop-10,k)
+                    arrow(c,bx+j*40+ww/2,rowtop-14,xs[0]+bw/2,y+bh,stroke[1],1)
+            for j,k in enumerate([cn,fn,en]):
+                if k not in self.labels:raise ValueError('Missing source node '+k)
+                color=col[j] if j!=0 or not incoming else colors.HexColor('#fff2d6');c.setFillColor(color);c.setStrokeColor(stroke[j]);c.setLineWidth(.9);c.roundRect(xs[j],y,bw,bh,5,fill=1,stroke=1)
+                parts=self.labels[k].split('\n',1);text='<b>'+escape(parts[0])+'</b>'+(('<br/>'+escape(parts[1]).replace('\n','<br/>')) if len(parts)>1 else '')
+                par=P(text,'diagram'); w,h=par.wrap(bw-13,bh-5)
+                if h>bh-6:par=P(text,'diagramSmall');w,h=par.wrap(bw-13,bh-5)
+                if h>bh-6:raise ValueError('Node is too tall: '+k)
+                par.drawOn(c,xs[j]+6.5,y+(bh-h)/2)
+            if (cn,fn) in self.edges:arrow(c,xs[0]+bw+1,y+bh/2,xs[1]-1,y+bh/2,TEAL,1.2)
+            if (fn,en) in self.edges:arrow(c,xs[1]+bw+1,y+bh/2,xs[2]-1,y+bh/2,TEAL,1.2)
+
+class TwoTimelines(Flowable):
+    def __init__(self,labels,edges,lang):
+        super().__init__();self.labels=labels;self.edges=edges;self.lang=lang;self.width=FW;self.height=218
+        if set(labels)!={'H01','H02','H03'} or set(edges)!={('H01','H02'),('H02','H03')}:raise ValueError('Two-timeline diagram changed: update the renderer')
+    def draw(self):
+        c=self.canv;d=DIAG[self.lang];center=FW/2
+        for key,y,hidden in [('H01',135,True),('H03',12,False)]:
+            c.setFillColor(colors.HexColor('#edf0f3') if hidden else colors.HexColor('#e8f4f4'));c.setStrokeColor(GRAY if hidden else TEAL);c.roundRect(0,y,FW,80,7,stroke=1,fill=1)
+            title,desc=self.labels[key].split('\n',1);c.setFillColor(NAVY);c.setFont('BodyBold',11.4);c.drawString(10,y+64,title);c.setFont('Body',9.0);c.drawString(10,y+49,desc)
+            yy=y+25;xl=[23+i*(FW-46)/6 for i in range(7)];labs=['TU20','TU19','TU18','…','TU02','TU01','TU00']
+            for i,(x,l) in enumerate(zip(xl,labs)):
+                color=GRAY if hidden else TEAL
+                if i<6:arrow(c,x+6,yy,xl[i+1]-6,yy,color,1)
+                if l=='…':c.setFillColor(color);c.setFont('BodyBold',10);c.drawCentredString(x,yy-3,l);continue
+                # Filled = already known / prepared; hollow = not yet revealed in this illustrative visible timeline.
+                filled=hidden or i in (0,5,6);c.setStrokeColor(color);c.setFillColor(color if filled else colors.white);c.circle(x,yy,4.1,stroke=1,fill=1);c.setFillColor(NAVY);c.setFont('BodyBold',7.4);c.drawCentredString(x,yy-13,l)
+        arrow(c,center,135,center,124,TEAL,1.3);arrow(c,center,99,center,93,TEAL,1.3)
+        c.setFillColor(colors.white);c.setStrokeColor(TEAL);c.roundRect(center-155,101,310,25,5,fill=1,stroke=1);c.setFillColor(TEAL);c.setFont('BodyBold',10);c.drawCentredString(center,110,self.labels['H02'])
+        c.setFont('Body',7.3);c.setFillColor(GRAY);c.drawRightString(FW,0,'Exemple : ○ non révélé   ● confirmé' if self.lang=='fr' else 'Illustration: ○ unrevealed   ● confirmed')
+
+class BoardLayout(Flowable):
+    def __init__(self,labels,edges,lang):
+        super().__init__();self.labels=labels;self.edges=edges;self.lang=lang;self.width=FW;self.height=244
+        if set(labels)!={'B01','B02','B03','B04'} or set(edges)!={('B01','B02'),('B02','B03'),('B03','B04')}:raise ValueError('Board diagram changed: update the renderer')
+    def draw(self):
+        c=self.canv;fr=self.lang=='fr';center=FW/2
+        for key,y,col in [('B01',167,GRAY),('B03',42,TEAL)]:
+            c.setFillColor(colors.HexColor('#edf0f3') if key=='B01' else colors.HexColor('#e8f4f4'));c.setStrokeColor(col);c.roundRect(0,y,FW,70,6,stroke=1,fill=1)
+            title,desc=self.labels[key].split('\n',1);c.setFillColor(NAVY);c.setFont('BodyBold',11.4);c.drawString(10,y+54,title);c.setFont('Body',9.2);c.drawString(10,y+38,desc)
+        # Shared horizontal timeline between the two areas; examples are explicitly illustrative.
+        y=139;c.setStrokeColor(NAVY);c.setLineWidth(2);c.line(20,y,FW-20,y);xs=[20+i*(FW-40)/6 for i in range(7)];labs=['TU20','TU19','TU18','…','TU02','TU01','TU00']
+        for x,l in zip(xs,labs):
+            c.setFillColor(colors.white);c.setStrokeColor(NAVY);c.circle(x,y,3.8,stroke=1,fill=1);c.setFillColor(NAVY);c.setFont('BodyBold',7.4);c.drawCentredString(x,y-13,l)
+        a,b=self.labels['B02'].split('\n',1);c.setFont('BodyBold',10);c.setFillColor(NAVY);c.drawCentredString(center,y+11,a+' · '+b)
+        # GM contribution above, players' entries and Branch below, labeled as well as color-coded.
+        c.setStrokeColor(NAVY);c.setLineWidth(1.3);c.line(xs[1],167,xs[1],y+3);c.setFillColor(NAVY);c.setFont('BodyBold',9);c.drawString(xs[1]-28,171,'MJ : fait révélé' if fr else 'GM: revealed fact')
+        c.setStrokeColor(LANE_COLORS['Alice']);c.setLineWidth(1.4);c.line(xs[2],y-3,xs[2],92);c.line(xs[2],92,xs[3]-10,92);c.setFillColor(LANE_COLORS['Alice']);c.setFont('BodyBold',8.4);c.drawString(xs[2]-14,95,'J1 : indice' if fr else 'P1: clue')
+        c.setStrokeColor(LANE_COLORS['Bob']);c.line(xs[4],y-3,xs[4],68);c.line(xs[4],68,xs[5],68);c.setFillColor(LANE_COLORS['Bob']);c.setFont('BodyBold',8.4);c.drawString(xs[4]-6,71,'J2 : Branch' if fr else 'P2: Branch')
+        ttl,desc=self.labels['B04'].split('\n',1);c.setFont('BodyBold',9.5);c.setFillColor(NAVY);c.drawString(0,29,ttl+' · '+desc)
+        names=['MJ' if fr else 'GM']+[('J' if fr else 'P')+str(i) for i in range(1,6)];cols=[NAVY,LANE_COLORS['Alice'],LANE_COLORS['Bob'],LANE_COLORS['Charlie'],LANE_COLORS['Dana'],LANE_COLORS['Voss']]
+        for i,(l,col) in enumerate(zip(names,cols)):
+            x=i*(FW/6)+3;c.setFillColor(col);c.roundRect(x,6,19,10,2,stroke=0,fill=1);c.setFillColor(NAVY);c.setFont('BodyBold',8);c.drawString(x+24,7,l)
+
+class TurnFlow(Flowable):
+    def __init__(self,labels,edges,lang):
+        super().__init__();self.labels=labels;self.edges=edges;self.lang=lang;self.width=FW;self.height=373
+        expected={('T01','T02'),('T02','T03'),('T02','T04'),('T02','T05'),('T03','T06'),('T04','T06'),('T05','T06'),('T06','T07'),('T07','T08'),('T08','T01')}
+        if set(labels)!={f'T{i:02}' for i in range(1,9)} or set(edges)!=expected:raise ValueError('Turn diagram changed: update the renderer')
+    def draw(self):
+        c=self.canv;usable=FW-19;cx=usable/2;three=(usable-18)/3
+        boxes={'T01':(cx-157,314,314,52),'T02':(cx-132,265,264,31),'T03':(0,177,three,66),'T04':(three+9,177,three,66),'T05':(2*(three+9),177,three,66),'T06':(cx-157,104,314,50),'T07':(cx-132,54,264,31),'T08':(cx-95,4,190,31)}
+        # The three actions branch out and converge; the last arrow returns to the MJ.
+        def top(k):x,y,w,h=boxes[k];return x+w/2,y+h
+        def bottom(k):x,y,w,h=boxes[k];return x+w/2,y
+        for a,b in self.edges:
+            if a=='T08' and b=='T01':
+                x,y,w,h=boxes[a];xt,yt,wt,ht=boxes[b];c.saveState();c.setStrokeColor(GRAY);c.setDash(3,2);c.setLineWidth(1.0);path=c.beginPath();path.moveTo(x+w,y+h/2);path.lineTo(FW-4,y+h/2);path.lineTo(FW-4,yt+ht/2);path.lineTo(xt+wt+2,yt+ht/2);c.drawPath(path);c.restoreState();arrow(c,xt+wt+12,yt+ht/2,xt+wt+1,yt+ht/2,GRAY,1,True);continue
+            x1,y1=bottom(a);x2,y2=top(b)
+            if a=='T02':
+                mid=y1-8;c.saveState();c.setStrokeColor(TEAL);c.setLineWidth(1.1);c.line(x1,y1,x1,mid);c.line(x1,mid,x2,mid);c.restoreState();arrow(c,x2,mid,x2,y2,TEAL,1.1)
+            elif b=='T06':
+                mid=y2+10;c.saveState();c.setStrokeColor(TEAL);c.setLineWidth(1.1);c.line(x1,y1,x1,mid);c.line(x1,mid,x2,mid);c.restoreState();arrow(c,x2,mid,x2,y2,TEAL,1.1)
+            else:arrow(c,x1,y1,x2,y2,TEAL,1.1)
+        for k,(x,y,w,h) in boxes.items():
+            action=k in ('T03','T04','T05');fill=colors.HexColor('#e1f3f3') if action else colors.HexColor('#edf1f5') if k!='T08' else colors.HexColor('#dceee0');border=TEAL if action or k=='T08' else GRAY
+            c.setFillColor(fill);c.setStrokeColor(border);c.setLineWidth(1);c.roundRect(x,y,w,h,7,fill=1,stroke=1)
+            parts=self.labels[k].split('\n',1);txt='<b>'+escape(parts[0])+'</b>'+(('<br/>'+escape(parts[1])) if len(parts)>1 else '')
+            ps=ParagraphStyle('turnnode',fontName='Body',fontSize=9.6,leading=12.4,alignment=TA_CENTER,textColor=NAVY,spaceAfter=0)
+            par=Paragraph(txt,ps);_,ph=par.wrap(w-13,h-8)
+            if ph>h-6:raise ValueError('Turn node text overflow '+k)
+            par.drawOn(c,x+6.5,y+(h-ph)/2)
+
+def parse_gitgraph(code):
+    rows=[];branches=OrderedDict();last={};current='main';merged={}
+    for line in code.splitlines():
+        line=line.strip()
+        if line.startswith('branch '):
+            name=line.split()[1]
+            if name in branches:raise ValueError('Duplicate branch '+name)
+            branches[name]={'parent':current,'parent_row':last.get(current,-1),'events':[],'first':None,'merge':None}
+        elif line.startswith('checkout '):current=line.split()[1]
+        elif line.startswith('commit '):
+            m=re.search(r'id:\s*"([^"]+)"',line);tag=re.search(r'tag:\s*"([^"]+)"',line)
+            if not m:raise ValueError('Unsupported commit '+line)
+            entry=dict(kind='now' if 'type: HIGHLIGHT' in line else 'commit',lane=current,label=m.group(1),tag=tag.group(1) if tag else None,idx=len(rows))
+            rows.append(entry);last[current]=entry['idx']
+            if current!='main':
+                b=branches[current];b['events'].append(entry);b['first']=entry['idx'] if b['first'] is None else b['first']
+        elif line.startswith('merge '):
+            name=line.split()[1];m=re.search(r'id:\s*"([^"]+)"',line)
+            if not m:raise ValueError('Unsupported merge '+line)
+            entry=dict(kind='merge',lane=current,source=name,label=m.group(1),tag=None,idx=len(rows));rows.append(entry);last[current]=entry['idx'];branches[name]['merge']=entry['idx'];merged[name]=m.group(1)
+        elif line and not line.startswith(('%%','gitGraph')):raise ValueError('Unsupported GitGraph line: '+line)
+    if any(v['first'] is None for v in branches.values()):raise ValueError('Unrepresented empty branch')
+    return rows,branches,merged
+
+def event_markup(entry):
+    lane=entry['lane'];label=escape(entry['label']);tag=entry['tag'];kind=entry['kind']
+    prefix=('<b>Merge '+escape(entry['source'].replace('_',' / '))+' → '+escape(lane)+'</b> · ' if kind=='merge' else ('<b>'+escape(lane.replace('_',' / '))+'</b> · ' if lane!='main' else ''))
+    return prefix+label+('<br/><font color="#b43c43"><b>'+escape(tag)+'</b></font>' if tag else '')
+
+class GitFlowPanel(Flowable):
+    def __init__(self,rows,branches,start,stop,lang,panel,count):
+        super().__init__();self.rows=rows;self.branches=branches;self.start=start;self.stop=stop;self.lang=lang;self.panel=panel;self.count=count;self.lanes=['main',*branches];self.dx=min(24,190/max(1,len(self.lanes)-1));self.lanew=self.dx*(len(self.lanes)-1)+24;self.labelx=self.lanew+8;self.labelw=FW-self.labelx-3;self.width=FW
+        self.pars={};self.heights={}
+        for row in rows[start:stop]:
+            par=P(event_markup(row),'diagram');_,h=par.wrap(self.labelw,1000);self.pars[row['idx']]=(par,h);self.heights[row['idx']]=max(28,h+9)
+        self.height=63+sum(self.heights.values())
+    def draw(self):
+        c=self.canv;d=DIAG[self.lang];top=self.height-48;bottom=17;pos={};y=top
+        x={k:12+i*self.dx for i,k in enumerate(self.lanes)}
+        for row in self.rows[self.start:self.stop]:
+            idx=row['idx'];rh=self.heights[idx];pos[idx]=y-rh/2;y-=rh;c.setFillColor(PALE if idx%2==0 else colors.white);c.rect(0,y,FW,rh,fill=1,stroke=0)
+        c.setFont('BodyBold',9);c.setFillColor(NAVY);mode=d['advanced'] if any(k.startswith('Voss_') for k in self.branches) else d['starter'];c.drawString(0,self.height-11,f'{mode} · {self.panel}/{self.count}')
+        c.setFont('Body',7.9);c.setFillColor(GRAY);c.drawRightString(FW,self.height-11,(d['continuefrom'] if self.start else d['gm']))
+        for k in self.lanes:
+            c.saveState();c.translate(x[k]+1,top+7);c.rotate(60);c.setFont('BodyBold',8);c.setFillColor(lane_color(k));c.drawString(0,0,lane_short(k));c.restoreState()
+        c.setStrokeColor(LINE);c.line(0,top+3,FW,top+3)
+        # Main and active branches persist continuously between panels.
+        c.setLineWidth(1.8);c.setStrokeColor(NAVY);c.line(x['main'],top,x['main'],bottom)
+        for k,b in self.branches.items():
+            first=b['first'];last=b['merge'] if b['merge'] is not None else len(self.rows)-1
+            if first>=self.stop or last<self.start:continue
+            ys=pos[first] if first in pos else top;ye=pos[last] if last in pos else bottom
+            c.setStrokeColor(lane_color(k));c.setLineWidth(1.4);c.line(x[k],ys,x[k],ye)
+            if b['merge'] is None and self.stop==len(self.rows):
+                c.setFillColor(colors.white);c.circle(x[k],ye,2.4,stroke=1,fill=1)
+            if first in pos:
+                parent=b['parent'];pr=b['parent_row'];yp=pos.get(pr,top);ep=pos[first];c.setStrokeColor(lane_color(k));c.setLineWidth(1.2)
+                # Actual parent row, even across a page transition.
+                path=c.beginPath();path.moveTo(x[parent],yp);path.lineTo(x[parent],max(ep+3,yp-6));path.lineTo(x[k],ep);c.drawPath(path)
+                if pr not in pos:arrow(c,x[parent],top,x[k],ep,lane_color(k),.9,True)
+        for row in self.rows[self.start:self.stop]:
+            idx=row['idx'];yy=pos[idx];lane=row['lane'];col=lane_color(lane)
+            if row['kind']=='merge':
+                source=row['source'];arrow(c,x[source],yy,x[lane]+(4 if x[source]>x[lane] else -4),yy,lane_color(source),1.25,True)
+                c.setStrokeColor(col);c.setFillColor(colors.white);c.setLineWidth(1.4);c.circle(x[lane],yy,4.2,fill=1,stroke=1)
+            elif row['kind']=='now':c.setStrokeColor(TEAL);c.setFillColor(TEAL);c.rect(x[lane]-4.4,yy-4.4,8.8,8.8,stroke=1,fill=1)
+            else:c.setStrokeColor(col);c.setFillColor(col);c.circle(x[lane],yy,3.8,fill=1,stroke=1)
+            par,h=self.pars[idx];par.drawOn(c,self.labelx,yy-h/2)
+        c.setFont('Body',8);c.setFillColor(GRAY)
+        if self.stop<len(self.rows):c.drawRightString(FW,5,d['continueon']+' →')
+        else:
+            left=[k for k,b in self.branches.items() if b['merge'] is None]
+            if left:c.drawString(0,5,d['open']+': '+', '.join(k.replace('_',' / ') for k in left))
+
+def git_panels(rows,branches,lang):
+    spans=[];start=0
+    while start<len(rows):
+        stop=start+1
+        while stop<len(rows):
+            probe=GitFlowPanel(rows,branches,start,stop+1,lang,1,1)
+            if probe.height>610:break
+            stop+=1
+        spans.append((start,stop));start=stop
+    return [GitFlowPanel(rows,branches,a,b,lang,i+1,len(spans)) for i,(a,b) in enumerate(spans)]
+
+def parse_flowchart(code):
+    labels=OrderedDict();edges=[]
+    for line in code.splitlines():
+        if '-->' not in line:continue
+        for m in re.finditer(r'([A-Z]+\d*|NOW)\["([^"]+)"\]',line): labels[m.group(1)]=m.group(2).replace('<br/>','\n')
+        nx=re.sub(r'\["[^"]*"\](?:::\w+)?','',line).strip().split('-->')
+        nx=[re.match(r'\s*([A-Z]+\d*|NOW)\b',x) for x in nx]
+        edges.extend((x.group(1),y.group(1)) for x,y in zip(nx,nx[1:]) if x and y)
+    if not labels or not edges:raise ValueError('Unsupported flowchart')
+    if any(x not in labels or y not in labels for x,y in edges):raise ValueError('Missing node label')
+    return labels,edges
+
 def mermaid(code,lang,temp):
-    d=STR[lang]
+    d=STR[lang];diag=DIAG[lang]
     if 'gitGraph' in code:
-        branches=OrderedDict(); current='main'; merged={}
-        for line in code.splitlines():
-            line=line.strip()
-            if line.startswith('branch '):
-                name=line.split()[1]; branches.setdefault(name,[])
-            elif line.startswith('checkout '): current=line.split()[1]
-            elif line.startswith('commit ') and current!='main':
-                m=re.search(r'id:\s*"([^"]+)"',line); tag=re.search(r'tag:\s*"([^"]+)"',line)
-                if m: branches.setdefault(current,[]).append(m.group(1)+(f' [{tag.group(1)}]' if tag else ''))
-            elif line.startswith('merge '):
-                br=line.split()[1]; m=re.search(r'id:\s*"([^"]+)"',line); merged[br]=m.group(1) if m else d['yes']
-        rows=[[d['branch'],d['event'],d['merge']]]+[[escape(k.replace('_',' / ')),escape(' ; '.join(v)),escape(merged.get(k,d['no']))] for k,v in branches.items()]
-        return [P(escape(d['ledgernote']),'small'),table(rows)]
+        rows,branches,merged=parse_gitgraph(code);panels=git_panels(rows,branches,lang)
+        out=[P(escape(diag['legend']),'small')]
+        for i,panel in enumerate(panels):
+            if i:out.append(PageBreak())
+            out.append(panel)
+        out.append(Spacer(1,8));out.append(P(escape(diag['branchledger']),'h3'))
+        data=[[d['branch'],d['event'],d['merge']]]+[[escape(k.replace('_',' / ')),escape(' ; '.join(r['label']+(f' [{r["tag"]}]' if r['tag'] else '') for r in b['events'])),escape(merged.get(k,d['no']))] for k,b in branches.items()]
+        out.append(table(data));return out
     if 'flowchart' in code:
-        labels=OrderedDict(); edges=[]
-        for line in code.splitlines():
-            if '-->' not in line: continue
-            for m in re.finditer(r'([A-Z]+\d*|NOW)\["([^"]+)"\]',line): labels[m.group(1)]=m.group(2).replace('<br/>','\n')
-            nx=re.sub(r'\["[^"]*"\](?:::\w+)?','',line).strip().split('-->')
-            nx=[re.match(r'\s*([A-Z]+\d*|NOW)\b',x) for x in nx]
-            edges += [(x.group(1),y.group(1)) for x,y in zip(nx,nx[1:]) if x and y]
-        if any(k.startswith('TU') for k in labels):
-            # Three columns with all 21 source labels in chronological order, no microscopic linear graph.
-            items=[(k,labels[k]) for k in labels]
-            rows=[['TU / '+('event' if lang=='en' else 'événement')]*3]
-            for i in range(0,len(items),3):
-                rows.append([escape(v.replace('\n',' · ')) for k,v in items[i:i+3]]+['']*max(0,3-len(items[i:i+3])))
-            return [table(rows)]
-        # Reduce the C→F→E network to the dependency graph between Facts, and keep the source details in its tables.
-        fact_edges=[]
-        for f,c in edges:
-            if not f.startswith('F') or not c.startswith('C'):continue
-            for x,y in edges:
-                if x==c and y.startswith('F'):fact_edges.append((f,y))
-        try:
-            import fitz
-            q=lambda x:'"'+x.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')+'"'
-            nodes=[k for k in labels if re.match(r'^F\d+$',k)]
-            dot=['digraph G { graph [rankdir=TB, bgcolor="white",nodesep=.35,ranksep=.28]; node [shape=box,style="rounded,filled",fillcolor="#eef5f5",color="#156b73",fontname="DejaVu Sans",fontsize=11]; edge [color="#577080"];']
-            dot += [f'{k} [label={q(labels[k])}];' for k in nodes]
-            dot += [f'{a} -> {b};' for a,b in fact_edges];dot+=['}']
-            pdf=subprocess.run(['dot','-Tpdf'],input='\n'.join(dot).encode(),stdout=subprocess.PIPE,check=True).stdout
-            fdoc=fitz.open(stream=pdf,filetype='pdf');pix=fdoc[0].get_pixmap(matrix=fitz.Matrix(2.6,2.6),alpha=False); im=io.BytesIO(pix.tobytes('png')); scale=min(FW/pix.width,(H-75*mm)/pix.height); img=Image(im,width=pix.width*scale,height=pix.height*scale); return [P(escape(d['chartnote']),'small'),img,Spacer(1,8)]
-        except Exception:
-            return [P(escape(d['chartnote']),'small'),table([[d['chart'],d['event']]]+[[a,b] for a,b in fact_edges])]
-    return [raw_code(code)]
+        labels,edges=parse_flowchart(code)
+        if 'T01' in labels: return [TurnFlow(labels,edges,lang),Spacer(1,8)]
+        if 'H01' in labels: return [TwoTimelines(labels,edges,lang),Spacer(1,8)]
+        if 'B01' in labels: return [BoardLayout(labels,edges,lang),Spacer(1,8)]
+        if any(k.startswith('TU') for k in labels):return [P(escape(diag['chronointro']),'small'),ChronologyGraph(labels,edges,lang)]
+        ids=[k[1:] for k in labels if re.match(r'^F\d+$',k)];supported={(f'C{i}',f'F{i}') for i in ids}|{(f'F{i}',f'E{i}') for i in ids}|{(a,b) for a,b in edges if a.startswith('F') and b.startswith('C')}
+        if not set(edges)<=supported:raise ValueError('Unsupported causal graph edge; refusing to omit it')
+        out=[P(escape(diag['causalintro']),'small')]
+        for start in range(0,len(ids),6):
+            if start:out.append(PageBreak())
+            out.append(P(f'{escape(diag["causal"])} · {start//6+1}/{math.ceil(len(ids)/6)}','label'))
+            out.append(CausalPanel(ids[start:start+6],labels,edges,lang))
+        return out
+    raise ValueError('Unsupported Mermaid diagram; refusing to omit it')
 
 def parse_doc(path,lang,temp,skip_h1=False,sheet=False):
     text=path.read_text(encoding='utf-8'); doc=lh.fragment_fromstring(subprocess.run(['pandoc','-f','gfm+raw_html','-t','html5','--wrap=none'],input=text.encode(),stdout=subprocess.PIPE,check=True).stdout.decode(),create_parent=True)
@@ -216,10 +445,12 @@ def parse_doc(path,lang,temp,skip_h1=False,sheet=False):
             if tag=='h1' and skip_h1:continue
             title=' '.join(e.text_content().split()); lvl=int(tag[1]); key=e.get('id')
             # Separate spoiler section and appendices using explicit top-level bookmarks.
-            # Fold raw Mermaid headings into printable summaries, preserving IDs.
-            if 'Mermaid' in title:
-                title=STR[lang]['timeline'] if 'Main Timeline' in title else STR[lang]['chart']
-            if 'GitGraph' in title: title=STR[lang]['branchledger']
+            # Preserve all diagrams as print-native vector panels with their source anchors.
+            if title.lower() in ('deux timelines','two timelines','une timeline commune, deux côtés','one shared timeline, two sides',"fonctionnement d'un tour",'how a turn works'): out.append(PageBreak())
+            if 'Mermaid' in title or 'GitGraph' in title:
+                if 'Mermaid' in title: title=DIAG[lang]['timeline'] if 'Main Timeline' in title else DIAG[lang]['causal']
+                else: title=DIAG[lang]['starter'] if 'starter' in title.lower() else DIAG[lang]['advanced']
+                out.append(PageBreak());lvl=2
             if sheet:
                 out.append(P(escape(title),'sheethead')); continue
             out.append(heading(title, lvl, key, toc=True)); continue
@@ -237,6 +468,7 @@ def parse_doc(path,lang,temp,skip_h1=False,sheet=False):
         if tag=='pre':
             code=e.text_content(); classes=' '.join([e.get('class','')]+[x.get('class','') for x in e.xpath('./code')]);
             if 'mermaid' in classes or code.strip().startswith(('flowchart','gitGraph','%%{init')): out.extend(mermaid(code,lang,temp))
+            elif code.strip().startswith('TU20 -- TU19 -- TU18'): out.extend([QuickTimeline(lang),Spacer(1,5)])
             else: out.extend([raw_code(code),Spacer(1,6)])
             continue
         if tag=='div' and e.xpath('.//pre'):
@@ -332,9 +564,8 @@ def make(lang,outdir):
     else:quick=ROOT/'i18n/fr/quickstart.md';scenario=ROOT/'i18n/fr/scenarios/protocole-fievre-de-verre-preparation-mj.md';sheet=ROOT/'i18n/fr/fiche-investigator.md'
     # Use a single standalone PDF per language; the existing Markdown files remain the sources.
     f=outdir/f'Causality-Quickstart-{lang.upper()}.pdf'; doc=BookDoc(f,lang)
-    try: revision=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','--short','HEAD'],text=True).strip()
-    except (OSError,subprocess.CalledProcessError): revision='Markdown sources'
-    story=[Spacer(1,29*mm),P('CAUSALITY','cover_title'),P(s['title'],'cover_sub'),P(escape(s['scenario']),'cover_sub'),Spacer(1,6*mm),P(escape(s['tag']),'cover_body'),P(escape(s['cover']),'cover_body'),Spacer(1,66*mm),P(escape(s['edition']),'cover_body'),P(escape(s['license']),'cover_body'),P(('Source revision: ' if lang=='en' else 'Révision source : ')+escape(revision),'cover_meta'),PageBreak()]
+    revision=hashlib.sha256(b'\n'.join(x.read_bytes() for x in (quick,scenario,sheet))).hexdigest()[:12]
+    story=[Spacer(1,29*mm),P('CAUSALITY','cover_title'),P(s['title'],'cover_sub'),P(escape(s['scenario']),'cover_sub'),Spacer(1,6*mm),P(escape(s['tag']),'cover_body'),P(escape(s['cover']),'cover_body'),Spacer(1,66*mm),P(escape(s['edition']),'cover_body'),P(escape(s['license']),'cover_body'),P(('Source fingerprint: ' if lang=='en' else 'Empreinte des sources : ')+escape(revision),'cover_meta'),PageBreak()]
     story.append(P(escape(s['contents']),'h1')); toc=TableOfContents();toc.levelStyles=[ST['toc0'],ST['toc1']];toc.dotsMinLevel=0;story.extend([toc,PageBreak()])
     story.extend([heading(s['start'],1,'start'),P(escape(s['first']),'h2')])
     for j,t in enumerate(s['first_steps'],1):story.append(P(f'{j}. '+escape(t),'bullet'))

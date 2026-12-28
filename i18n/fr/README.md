@@ -4,7 +4,7 @@
 
 **[Télécharger le Quickstart PDF (français)](../../downloads/Causality-Quickstart-FR.pdf)** · **[Download the Quickstart PDF (English)](../../downloads/Causality-Quickstart-EN.pdf)**
 
-Le livret autonome réunit les règles, Protocole Fièvre de Verre (initiation et mode avancé), un sommaire cliquable, un abaque Rewind, une fiche Investigator et des cartes d’indices imprimables. Le scénario et les cartes d’indices contiennent des révélations réservées au MJ ; le briefing joueur et les fiches sont identifiés séparément.
+Le livret autonome réunit les règles, Protocole Fièvre de Verre (initiation et mode avancé), un sommaire cliquable, les sept diagrammes Mermaid rendus en graphiques vectoriels lisibles (timelines cachée/visible, plateau partagé, tour, Main Timeline, graphe causal et deux GitGraphs), un abaque Rewind, une fiche Investigator et des cartes d’indices imprimables. Le scénario et les cartes d’indices contiennent des révélations réservées au MJ ; le briefing joueur et les fiches sont identifiés séparément.
 
 **Causality est un jeu de rôle coopératif d’enquête causale pour 2 à 5 joueurs et un maître de jeu.**
 
@@ -92,6 +92,8 @@ Causality est inspire de [Continuum: Roleplaying in the Yet](http://www.aetherco
 - [Contribuer](./CONTRIBUTING.md) : regles de contribution et de synchronisation bilingue.
 
 ## Boucle principale
+
+Cette boucle décrit l’enquête dans son ensemble. Pour la procédure de chaque tour, voir le [schéma du Quickstart](./quickstart.md#fonctionnement-dun-tour).
 
 ```text
 1. Etudier l'Evidence et la Main Timeline.

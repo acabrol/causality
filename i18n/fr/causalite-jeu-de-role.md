@@ -145,7 +145,7 @@ Les bagues justifient dans l’univers la vision collective et collaborative du 
 
 ### 5.1 La structure cachée du maître de jeu
 
-Le maître de jeu prépare une structure causale cachée.
+Le maître de jeu prépare sa propre **timeline cachée**, séparée de la Main Timeline visible des joueurs, et la structure causale associée. La timeline du MJ comporte la chronologie complète de référence de l’enquête ; seuls les faits et indices qu’il révèle deviennent accessibles aux joueurs.
 
 Elle contient :
 
@@ -378,13 +378,17 @@ Cette limite constitue le chronomètre stratégique de la partie.
 
 ## 9. Tour de jeu
 
-À son tour, un joueur peut notamment :
+À chaque tour, le maître de jeu (MJ) et le joueur suivent la même boucle.
 
-1. agir dans la Branched Timeline où il se trouve ;
-2. ouvrir une nouvelle Branched Timeline à partir d’une unité antérieure ;
-3. poursuivre une Branched Timeline existante ;
-4. tenter de résoudre un conflit ;
-5. demander le merge de sa Branched Timeline.
+1. **Le MJ décrit la situation.** Il indique ce que le personnage perçoit, révèle les indices accessibles et inscrit sur la timeline concernée les faits qu’il souhaite révéler. La chronologie cachée et les faits non découverts restent réservés au MJ.
+2. **Le joueur choisit ce que fait son personnage.** Il dispose de trois types d’action :
+   - **Faire un bond dans le passé depuis le Now** : choisir une Time Unit et dépenser un Rewind Die pour tenter d’ouvrir une Branched Timeline.
+   - **Tenter un Merge vers le Now** : intégrer les conséquences d’une Branched Timeline dans la Main Timeline.
+   - **Agir normalement** : toute action réalisable par un humain dans le lieu et l’époque où se trouve son personnage (observer, se déplacer, interroger, chercher un indice, tenter de résoudre un conflit, etc.).
+3. **Le MJ résout la situation.** Il applique les règles si nécessaire, décrit les conséquences et les éléments que le personnage peut désormais percevoir, et met à jour la timeline et les indices concernés.
+4. **Fin du tour.** Recalculer la Charge mentale du personnage actif, puis passer au joueur suivant.
+
+Voir le [schéma du tour dans le Quickstart](./quickstart.md#fonctionnement-dun-tour).
 
 Une Branched Timeline ne limite pas nécessairement le nombre d’actions narratives que le joueur peut y accomplir.
 
@@ -735,7 +739,7 @@ Il s’agit de la meilleure fin.
 
 ### Main Timeline centrale
 
-La Main Timeline partagée est dessinée au centre de la table.
+La Main Timeline visible de tous est dessinée au centre de la table. Le MJ écrit lui-même les éléments qu’il révèle sur son côté de la ligne, à leur Time Unit ; les joueurs écrivent les éléments qu’ils établissent, découvrent ou modifient de leur côté. Les Branches des joueurs sont tracées et annotées de leur côté de la ligne. Il est recommandé que le MJ et chaque joueur utilisent une couleur de crayon différente afin d’identifier qui a fait quoi, où et quand. Les initiales peuvent compléter les couleurs pour la lisibilité. Voir le [schéma du plateau dans le Quickstart](./quickstart.md#une-timeline-commune-deux-côtés).
 
 Elle peut prendre la forme :
 
@@ -748,7 +752,7 @@ Le maître de jeu y inscrit les faits devenus vrais et observables.
 
 ### Branched Timelines
 
-Les joueurs tracent leurs Branched Timelines au-dessus ou au-dessous de la Main Timeline.
+Les joueurs tracent leurs Branched Timelines de leur côté de la Main Timeline, en conservant la couleur de leur propriétaire.
 
 ```text
 MAIN :      TU20 — TU19 — TU18 — ... — TU02 — TU01 — TU00 / Now

@@ -40,9 +40,35 @@ plus ancien                                plus proche present
 
 La Time Unit 20 est l'etat causal prepare le plus ancien. La Time Unit 1 est l'etat causal prepare le plus proche du present. Le Now est la Time Unit 0 au debut de la partie. Chaque Time Unit est Atomic : les joueurs ne peuvent pas rewind dans une sous-periode d'une Time Unit ni choisir un point entre deux Time Units. Le scenario definit seulement ce que chaque Time Unit complete represente : heures, jours, annees ou siecles.
 
+## Deux timelines
+
+- **Timeline cachée du MJ** : le MJ possède sa chronologie complète de référence, avec les événements préparés, les faits, leurs conditions et dépendances, les indices et la vérité du scénario. Elle n’est pas montrée aux joueurs.
+- **Main Timeline visible des joueurs** : au début, elle ne contient que les faits déjà révélés et confirmés. Les joueurs la reconstruisent progressivement lorsque le MJ décrit ce qu’ils perçoivent ou qu’un Merge établit un nouveau fait. Les indices découverts sont partagés ; les hypothèses restent distinctes des faits confirmés. Les Branched Timelines ouvertes par les joueurs sont tracées à côté.
+
+```mermaid
+flowchart TD
+  H01["Timeline cachée du MJ<br/>Chronologie complète, faits et indices préparés"] --> H02["MJ révèle les éléments perceptibles"]
+  H02 --> H03["Main Timeline visible des joueurs<br/>Uniquement les faits révélés et confirmés"]
+```
+
+## Une timeline commune, deux côtés
+
+Dessinez une ligne pour la Main Timeline visible de tous. Le MJ s’installe d’un côté de la ligne et les joueurs de l’autre.
+
+- **Côté MJ :** le MJ écrit lui-même les faits, indices et éléments qu’il révèle, du côté de la ligne qui lui est réservé, à la Time Unit correspondante.
+- **Côté joueurs :** les joueurs écrivent leurs propres éléments (faits qu’ils établissent, indices qu’ils découvrent et conséquences de leurs interventions) de leur côté de la ligne. Ils y tracent et annotent également leurs Branched Timelines.
+- **Un crayon de couleur différente par participant :** il est recommandé que le MJ et chaque joueur aient leur propre couleur. Cela permet de voir immédiatement qui a écrit ou modifié quoi, où et quand. On peut aussi ajouter des initiales pour faciliter la lecture en noir et blanc.
+
+```mermaid
+flowchart TD
+  B01["Côté MJ<br/>Éléments révélés par le MJ"] --> B02["Main Timeline visible de tous<br/>TU20 → TU00 / Now"]
+  B02 --> B03["Côté joueurs<br/>Leurs éléments et leurs Branches"]
+  B03 --> B04["Un crayon de couleur par participant<br/>MJ et chaque joueur"]
+```
+
 ## Preparation du Game Master
 
-Preparez une Causal Table cachee :
+Préparez la timeline cachée du MJ et une Causal Table cachée :
 
 | ID | Conditions | Fact | Evidence |
 |---|---|---|---|
@@ -68,25 +94,41 @@ Pour un premier test, tous les Investigators sont des humains de base. Ajustez s
 
 ## Fonctionnement d'un tour
 
-A son tour, un joueur choisit une action :
+```mermaid
+flowchart TD
+  T01["1. MJ décrit la situation<br/>Révèle faits et indices perceptibles"] --> T02["2. Joueur choisit une action"]
+  T02 --> T03["A. Bond dans le passé<br/>Depuis le Now, dépenser un Rewind Die"]
+  T02 --> T04["B. Merge d'une Branch<br/>Vers le Now"]
+  T02 --> T05["C. Action humaine<br/>Ici, dans le lieu et l'époque du personnage"]
+  T03 --> T06["3. MJ résout et décrit<br/>Conséquences, faits et indices"]
+  T04 --> T06
+  T05 --> T06
+  T06 --> T07["4. Recalcul de la Charge mentale"]
+  T07 --> T08["Joueur suivant"]
+  T08 --> T01
+```
 
-1. enqueter sur la Main Timeline actuelle ;
-2. ouvrir une Branched Timeline depuis une Time Unit connue ;
-3. continuer une Branched Timeline ;
-4. tenter un Merge ;
-5. travailler sur un conflit.
+À chaque tour, le maître de jeu (MJ) et le joueur suivent la même boucle.
+
+1. **Le MJ décrit la situation.** Il indique ce que le personnage perçoit, révèle les indices accessibles et inscrit sur la timeline concernée les faits qu’il souhaite révéler. La chronologie cachée et les faits non découverts restent réservés au MJ.
+2. **Le joueur choisit ce que fait son personnage.** Il dispose de trois types d’action :
+   - **Faire un bond dans le passé depuis le Now** : choisir une Time Unit et dépenser un Rewind Die pour tenter d’ouvrir une Branched Timeline.
+   - **Tenter un Merge vers le Now** : intégrer les conséquences d’une Branched Timeline dans la Main Timeline.
+   - **Agir normalement** : toute action réalisable par un humain dans le lieu et l’époque où se trouve son personnage (observer, se déplacer, interroger, chercher un indice, tenter de résoudre un conflit, etc.).
+3. **Le MJ résout la situation.** Il applique les règles si nécessaire, décrit les conséquences et les éléments que le personnage peut désormais percevoir, et met à jour la timeline et les indices concernés.
+4. **Fin du tour.** Recalculer la Charge mentale du personnage actif, puis passer au joueur suivant.
 
 ### Exemple de tour
 
-> Alice a 0 de Charge mentale, 10 Health, et possede encore son d8 et son d12. La Main Timeline montre un blanc a la Time Unit 14. Alice decide d'ouvrir une Branched Timeline sur TU14.
+> Alice a 0 de Charge mentale, 10 Health, et possede encore son d8 et son d12. Le MJ décrit le dossier : la Main Timeline montre un blanc en TU14 et des indices révèlent une anomalie d’horodatage. Alice décide de faire un bond depuis le Now vers TU14.
 >
-> Elle depense son **d12** et obtient **9**. La distance de rewind est 14, donc le Rewind Percentage est `(9 / 14) x 100 = 64%` : **reussite partielle avec consequence**.
+> Elle depense son **d12** et obtient **9**. La distance de rewind est 14, donc le Rewind Percentage est `(9 / 14) x 100 ≈ 64.29%` : **reussite partielle avec consequence**.
 >
 > Le Game Master lance un **d10** sur la table des consequences negatives et obtient **4** : Alice arrive dans la bonne Time Unit, mais au mauvais endroit. Elle est dehors au lieu d'etre dans le batiment.
 >
 > Alice decrit ce que fait son personnage : elle trouve une entree laterale et recupere un manifeste cargo. Le Game Master note la Branched Timeline (proprietaire : Alice, depart : TU14, Rewind Die : d12, Evidence : manifeste cargo, statut : ouverte).
 >
-> A la fin de son tour, Alice a 1 Branched Timeline non Merged, 0 Major Conflict et 0 Minor Conflict. Sa Charge mentale est `30 x 1 = 30`.
+> A la fin de son tour, Alice a 1 Branched Timeline non Merged, 0 Major Conflict et 0 Minor Conflict. Sa Charge mentale est `30 x 1 = 30`. Le MJ décrit le résultat, puis le joueur suivant joue.
 
 Quand un joueur ouvre une Branched Timeline, il depense et lance un Rewind Die, dessine la Branched Timeline depuis la Time Unit choisie, puis decrit ce que son personnage fait dans cet etat rejoue.
 

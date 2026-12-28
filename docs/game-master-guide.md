@@ -38,7 +38,7 @@ Do not prepare every possible player solution. Prepare causal pressure, evidence
 
 ## Build The Main Timeline
 
-The `Main Timeline` is the shared visible table map. It always has 20 `Atomic` `Time Units` before the present, plus the `Now`.
+The GM first prepares a **hidden timeline**, the complete reference chronology with prepared facts, conditions and clues, and keeps it separate. The `Main Timeline` is the shared visible table map, built gradually as elements are revealed. It always has 20 `Atomic` `Time Units` before the present, plus the `Now`.
 
 ```text
 TU20 -- TU19 -- TU18 -- ... -- TU02 -- TU01 -- TU00 / Now
@@ -63,6 +63,8 @@ Use this table format:
 | TU00 / Now | The present observable state. | The state that must remain coherent. | Confirmed. |
 
 Keep the starting `Main Timeline` incomplete. The players should see confirmed facts, strong clues, and blank spaces, not the full answer.
+
+The Main Timeline visible to everyone is drawn at the center of the table. The GM personally writes the elements they reveal on their side of the line, at their Time Unit; players write the elements they establish, discover, or modify on their side. Players draw and annotate their Branches on their side of the line. We recommend that the GM and each player use a different pen color to identify who did what, where, and when. Initials can supplement colors for legibility. See the [board diagram in the Quickstart](./quickstart.md#one-shared-timeline-two-sides).
 
 ## Build The Causal Table
 
@@ -241,27 +243,17 @@ At the table:
 
 ## Run Turns
 
-The recommended table order is:
+On every turn, the Game Master (GM) and the player follow the same loop.
 
-```text
-GM as needed, then Alice, Bob, Charlie, Dana, then repeat.
-```
+1. **The GM describes the situation.** They state what the character perceives, reveal accessible clues, and add the facts they choose to reveal to the relevant timeline. The hidden chronology and undiscovered facts remain GM-only.
+2. **The player chooses what their character does.** There are three types of action:
+   - **Jump into the past from the Now**: choose a Time Unit and spend a Rewind Die to attempt to open a Branched Timeline.
+   - **Attempt a Merge toward the Now**: integrate the consequences of a Branched Timeline into the Main Timeline.
+   - **Act normally**: any action a human could perform in the place and time where their character is located (observe, move, question someone, search for a clue, attempt to resolve a conflict, etc.).
+3. **The GM resolves the situation.** They apply the rules when needed, describe the consequences and anything the character can now perceive, and update the relevant timeline and clues.
+4. **End the turn.** Recalculate the active character's Mental Load, then move on to the next player.
 
-Replace the names with your actual table. The GM does not need a rigid full turn every round; the GM acts whenever the game state, NPCs, `Time Offender`, conflict analysis, or merge procedure requires it.
-
-On a player turn:
-
-1. Restate the player's current branch, conflicts, Health, Mental Load, and remaining `Rewind Dice`.
-2. Ask for one clear action.
-3. If they investigate, reveal only evidence they can reach.
-4. If they open a `Branched Timeline`, choose the target `Time Unit`, spend a `Rewind Die`, roll it, calculate `Rewind Percentage`, and apply the result.
-5. If the branch opens, maintain local coherence and play the scene.
-6. Record every important new `Visible or Discoverable Event` created inside the branch. A single branch can create several events.
-7. Mark produced evidence and conflicts.
-8. If the player requests a merge, compare changed facts, conditions, dependencies, and evidence.
-9. Resolve `Minor Conflicts` by choice and percentage action roll.
-10. Block `Major Conflicts` until a corrective cause exists.
-11. Recalculate the active player's Mental Load at the end of the turn.
+The GM does not need a separate rigid turn. They intervene at the start and resolution of each player turn, and when NPCs or a Time Offender require it. Major Conflicts block a Merge until a corrective cause exists; Minor Conflicts are resolved by choice and a percentile action roll. A Branch can produce several events: record confirmed facts, Evidence and conflicts on the corresponding timeline.
 
 Use the visible calculation:
 

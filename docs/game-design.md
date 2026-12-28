@@ -168,7 +168,7 @@ The rings explain why the players share a collective view of the board.
 
 ### The Game Master's Hidden Structure
 
-The Game Master prepares a hidden causal structure containing:
+The Game Master prepares their own **hidden timeline**, separate from the players' visible Main Timeline, and its associated causal structure. The GM's timeline contains the complete reference chronology of the investigation; only facts and clues they reveal become accessible to players. It contains:
 
 - prepared facts;
 - conditions for those facts;
@@ -400,13 +400,17 @@ This limit is the strategic clock of the game.
 
 ## 9. Turn Structure
 
-On a turn, a player may:
+On every turn, the Game Master (GM) and the player follow the same loop.
 
-1. act in their current Branched Timeline;
-2. open a new Branched Timeline from an earlier Time Unit;
-3. continue an existing Branched Timeline;
-4. attempt to resolve a conflict;
-5. request a merge for their Branched Timeline.
+1. **The GM describes the situation.** They state what the character perceives, reveal accessible clues, and add the facts they choose to reveal to the relevant timeline. The hidden chronology and undiscovered facts remain GM-only.
+2. **The player chooses what their character does.** There are three types of action:
+   - **Jump into the past from the Now**: choose a Time Unit and spend a Rewind Die to attempt to open a Branched Timeline.
+   - **Attempt a Merge toward the Now**: integrate the consequences of a Branched Timeline into the Main Timeline.
+   - **Act normally**: any action a human could perform in the place and time where their character is located (observe, move, question someone, search for a clue, attempt to resolve a conflict, etc.).
+3. **The GM resolves the situation.** They apply the rules when needed, describe the consequences and anything the character can now perceive, and update the relevant timeline and clues.
+4. **End the turn.** Recalculate the active character's Mental Load, then move on to the next player.
+
+See the [turn diagram in the Quickstart](./quickstart.md#how-a-turn-works).
 
 A Branched Timeline does not necessarily limit the number of narrative actions a player can take there. The main limit is the energy needed to open and maintain causal exploration.
 
@@ -751,7 +755,7 @@ This is the best ending.
 
 ### Central Main Timeline
 
-The shared Main Timeline is drawn at the center of the table.
+The Main Timeline visible to everyone is drawn at the center of the table. The GM personally writes the elements they reveal on their side of the line, at their Time Unit; players write the elements they establish, discover, or modify on their side. Players draw and annotate their Branches on their side of the line. We recommend that the GM and each player use a different pen color to identify who did what, where, and when. Initials can supplement colors for legibility. See the [board diagram in the Quickstart](./quickstart.md#one-shared-timeline-two-sides).
 
 ```text
 TU20 -- TU19 -- TU18 -- ... -- TU02 -- TU01 -- TU00 / Now
@@ -762,7 +766,7 @@ The Game Master writes facts that have become true and observable.
 
 ### Branched Timelines
 
-Players draw Branched Timelines above or below the Main Timeline.
+Players draw Branched Timelines on their side of the Main Timeline, retaining the color of the owner.
 
 ```text
 MAIN:      TU20 -- TU19 -- TU18 -- ... -- TU02 -- TU01 -- TU00 / Now

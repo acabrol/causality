@@ -68,3 +68,5 @@ For synchronization, compare both versions before merging a rules or scenario up
 - 848 relative Markdown links and section-anchor references were checked against this document map, with no unresolved targets.
 
 This records the documentation comparison, not a claim that the game has been fully playtested. When modifying the French source, synchronize its English counterpart before publication. If the documents disagree, the French design reference takes precedence.
+
+**Turn and table update (December 28, 2026):** French and English Quickstarts, core rules and Game Master Guides now describe the same turn procedure, the GM’s hidden timeline versus the players’ shared visible Main Timeline, and the recommended board sides and distinct pen colors. The seven source Mermaid blocks per Quickstart/scenario are rendered as vector diagrams in the downloadable PDFs; the two GitGraphs keep their original events and Merge operations.

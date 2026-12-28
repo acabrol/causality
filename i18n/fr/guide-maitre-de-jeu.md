@@ -38,7 +38,7 @@ Ne prepare pas toutes les solutions possibles. Prepare les causes, les indices, 
 
 ## Construire la Main Timeline
 
-La `Main Timeline` est la carte visible partagee par la table. Elle possede toujours 20 `Atomic` `Time Units` avant le present, plus le `Now`.
+Le MJ prépare d’abord sa **timeline cachée**, avec la chronologie complète de référence, les faits, conditions et indices préparés. Il conserve cette version séparément. La `Main Timeline` est la carte visible partagee par la table, construite au fur et à mesure des révélations. Elle possede toujours 20 `Atomic` `Time Units` avant le present, plus le `Now`.
 
 ```text
 TU20 -- TU19 -- TU18 -- ... -- TU02 -- TU01 -- TU00 / Now
@@ -63,6 +63,8 @@ Format conseille:
 | TU00 / Now | L'etat present observable. | Etat qui doit rester coherent. | Confirme. |
 
 Garde la `Main Timeline` initiale incomplete. Les joueurs doivent voir des faits confirmes, des indices forts et des zones vides, pas toute la reponse.
+
+La Main Timeline visible de tous est dessinée au centre de la table. Le MJ écrit lui-même les éléments qu’il révèle sur son côté de la ligne, à leur Time Unit ; les joueurs écrivent les éléments qu’ils établissent, découvrent ou modifient de leur côté. Les Branches des joueurs sont tracées et annotées de leur côté de la ligne. Il est recommandé que le MJ et chaque joueur utilisent une couleur de crayon différente afin d’identifier qui a fait quoi, où et quand. Les initiales peuvent compléter les couleurs pour la lisibilité. Voir le [schéma du plateau dans le Quickstart](./quickstart.md#une-timeline-commune-deux-côtés).
 
 ## Construire la Causal Table
 
@@ -241,27 +243,17 @@ A la table:
 
 ## Jouer les tours
 
-L'ordre conseille est:
+À chaque tour, le maître de jeu (MJ) et le joueur suivent la même boucle.
 
-```text
-MJ quand necessaire, puis Alice, Bob, Charlie, Dana, puis repetition.
-```
+1. **Le MJ décrit la situation.** Il indique ce que le personnage perçoit, révèle les indices accessibles et inscrit sur la timeline concernée les faits qu’il souhaite révéler. La chronologie cachée et les faits non découverts restent réservés au MJ.
+2. **Le joueur choisit ce que fait son personnage.** Il dispose de trois types d’action :
+   - **Faire un bond dans le passé depuis le Now** : choisir une Time Unit et dépenser un Rewind Die pour tenter d’ouvrir une Branched Timeline.
+   - **Tenter un Merge vers le Now** : intégrer les conséquences d’une Branched Timeline dans la Main Timeline.
+   - **Agir normalement** : toute action réalisable par un humain dans le lieu et l’époque où se trouve son personnage (observer, se déplacer, interroger, chercher un indice, tenter de résoudre un conflit, etc.).
+3. **Le MJ résout la situation.** Il applique les règles si nécessaire, décrit les conséquences et les éléments que le personnage peut désormais percevoir, et met à jour la timeline et les indices concernés.
+4. **Fin du tour.** Recalculer la Charge mentale du personnage actif, puis passer au joueur suivant.
 
-Remplace les noms par ceux de ta table. Le MJ n'a pas besoin d'un tour rigide complet a chaque round; il intervient quand l'etat du jeu, les PNJ, un `Time Offender`, l'analyse de conflit ou la procedure de merge le demande.
-
-Pendant le tour d'un joueur:
-
-1. Rappelle sa branche actuelle, ses conflits, sa Health, sa Charge mentale et ses `Rewind Dice` restants.
-2. Demande une action claire.
-3. S'il enquete, revele seulement l'evidence accessible.
-4. S'il ouvre une `Branched Timeline`, choisis le `Time Unit`, depense un `Rewind Die`, lance-le, calcule le `Rewind Percentage` et applique le resultat.
-5. Si la branche s'ouvre, maintiens la coherence locale et joue la scene.
-6. Note chaque nouveau `Visible or Discoverable Event` important cree dans la branche. Une seule branche peut creer plusieurs evenements.
-7. Marque l'evidence produite et les conflits.
-8. Si le joueur demande un merge, compare les facts, conditions, dependances et evidence modifies.
-9. Resous les `Minor Conflicts` par choix et jet de tentative d'action au de de pourcentage.
-10. Bloque les `Major Conflicts` tant qu'une cause corrective n'existe pas.
-11. Recalcule la Charge mentale du joueur actif a la fin de son tour.
+Le MJ n’a pas de tour rigide séparé. Il intervient au début et à la résolution de chaque tour, et quand les PNJ ou un Time Offender le nécessitent. Les Major Conflicts bloquent le Merge tant qu’une cause corrective n’existe pas ; les Minor Conflicts se résolvent par choix et jet au dé de pourcentage. Une Branch peut produire plusieurs événements : notez les faits confirmés, les Evidence et les conflits sur la timeline correspondante.
 
 Calcul visible:
 
