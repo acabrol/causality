@@ -24,3 +24,7 @@ Langues actuellement supportees :
 ## Correspondance des documents
 
 Voir la [table bilingue complète](../README.md#document-correspondence). Avant de synchroniser une modification, comparer les deux versions, vérifier les formules, les tableaux chiffrés, les exemples et les liens ; les deux séries d’abaques générés doivent rester identiques dans leurs valeurs et résultats.
+
+## Contrôle de correspondance du 28 décembre 2026
+
+Les 27 paires de documents sont présentes. Le contrôle porte notamment sur les 200 entrées du catalogue d’effets temporels, les 1 200 cellules des six abaques, les cinq scénarios, les règles, les exemples et les liens internes. Les sections anglaises plus détaillées sur le combat, les conséquences de Rewind et les Time Offenders reprennent les règles des notes de conception et des guides français. Les adaptations des prompts concernent la langue du contenu à générer. Voir le [bilan détaillé](../README.md#translation-parity-check-december-28-2026). Ce contrôle documentaire ne vaut pas validation complète par playtest.
