@@ -89,7 +89,7 @@ In play, each Time Unit on the causal map represents one state.
 
 ### Causality
 
-**Causality** is the chain of relationships through which elements, actions, or facts transform one state into another.
+A **causal relationship** is a relation whereby an element, action, or fact transforms one state into another. A sequence of these relationships constitutes a causal chain.
 
 ```text
 State A -> causality -> State B
@@ -103,7 +103,7 @@ The past is the set of causes that produced the Now.
 
 The present is the Now: the single state currently observable by the Investigators.
 
-It is not necessarily chosen or stable. It is simply the resulting state that observers can perceive.
+It is neither chosen nor necessarily stabilized: it is simply the resulting state that observers can perceive.
 
 ### Future
 
@@ -345,6 +345,8 @@ Example: from Now at Time Unit 0 to Time Unit 2, the rewind distance is `2`. A d
 Example: from Now at Time Unit 0 to Time Unit 19, the rewind distance is `19`. A d20 roll of `16` to `20` gives at least `80%`, a critical success. A roll of `10` to `15` gives a partial success. A roll of `4` to `9` gives a partial failure. A roll of `1` to `3` gives a critical failure.
 
 ### Partial Success Consequences
+
+The complete consequence table also appears in the [French Design Notes](../i18n/fr/notes-de-conception.md) and [French Quickstart](../i18n/fr/quickstart.md).
 
 When a Branched Timeline opening roll produces a partial success, the Branched Timeline opens, but the player rolls a d10 on this table.
 
@@ -648,6 +650,8 @@ The exact treatment of madness remains to be defined.
 
 ## 17. Human Scale and Fast Combat
 
+This practical rules reference follows the [French Quickstart](../i18n/fr/quickstart.md#combat-rapide) and [French Design Notes](../i18n/fr/notes-de-conception.md#combat-simplifie).
+
 By default, all investigators have normal human characteristics. The game does not use complex tactical combat by default, because combat is not the core challenge. When violence happens, it should resolve quickly and return attention to the investigation, the causal map, and the consequences of the action.
 
 Each investigator starts with:
@@ -698,20 +702,19 @@ The character keeps memories of facts that do not match the observable world. Th
 
 When all System energy represented by Rewind Dice is consumed by the Time Flow:
 
-1. the System can no longer maintain the Time Flow;
-2. non-observable states are no longer accessible;
+1. the System can no longer maintain the probability window;
+2. the superposition of possible states ceases to be perceptible;
 3. alternate Branched Timelines close;
-4. only the Main Timeline persists;
-5. the resulting state on the Now becomes the only observable state;
-6. each character's divergences are calculated;
-7. psychological consequences are applied;
-8. the investigation is evaluated.
+4. the resulting state becomes the only observable state;
+5. each character's divergences are calculated;
+6. psychological consequences are applied;
+7. the investigation is evaluated.
 
 Facts experienced in non-Merged Branched Timelines remain in the investigators' memories.
 
 The number or weight of divergent facts may create final Mental Load penalties or determine whether a character breaks psychologically. The exact final scoring scale remains to be defined.
 
-If the final state of the Main Timeline is no longer coherent with the original Now defined at the beginning of the game, according to the Game Master's core events, the observed state is no longer the original Now. Reality diverges from the origin: Investigators or elements of the initial state may disappear.
+See the following victory conditions and [French Design Notes](../i18n/fr/notes-de-conception.md) for the distinction between the resulting Now and the original Now.
 
 ## 20. Victory Conditions and Endings
 
@@ -808,6 +811,8 @@ The Game Master:
 The Game Master should not improvise everything or simulate everything. They focus on structural facts and their conditions.
 
 ### Time Offenders
+
+This section expands the French design glossary using the [French Game Master Guide](../i18n/fr/guide-maitre-de-jeu.md#jouer-les-time-offenders).
 
 A **Time Offender** is a non-player character controlled by the Game Master and used as an adversary of the Investigators.
 
