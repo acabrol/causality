@@ -64,9 +64,9 @@ Draw one line for the Main Timeline that everyone can see. The GM sits on one si
 - The GM uses an ordinary graphite pencil for the facts and clues they reveal at the appropriate TU. The hidden timeline stays on a separate sheet out of the players’ sight.
 - Each player chooses a base color and writes their initials at the origin of a Branch. Secondary colors are fine (for example blue and yellow for one player) as long as each Branch has an ID and a clear legend. Red, blue, yellow and graphite have no mechanical meaning.
 - Draw a Branch from the chosen TU toward the Now; record its events, clues and interventions on that Branch. If it stays open or fails, retain the trace. Transfer Branch facts to the Main Timeline only after the GM confirms the Merge.
-- Record evidence with its reference, TU and origin (Main or Branch ID). Separate hypotheses from confirmed facts; do not confuse a discovered clue with a conclusion. Record resources, acquired or spent objects, injuries and evidence on the personal sheet.
+- On the shared board, distinguish hypotheses from confirmed facts. Players may freely keep their own investigative notes or clue lists if useful; no formal evidence register is required by the system. The personal sheet tracks character resources, inventory and injuries.
 
-The Quickstart PDF includes blank printable boards (shared Main Timeline and hidden GM timeline, two sheets each) and a personal evidence and inventory log. Tracking marks and symbols are play aids, not new rules.
+The Quickstart PDF includes blank printable boards (shared Main Timeline and hidden GM timeline, two sheets each) and a personal inventory and free-notes area. Tracking marks and symbols are play aids, not new rules.
 
 ```mermaid
 flowchart TD

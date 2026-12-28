@@ -746,9 +746,9 @@ La Main Timeline visible de tous est dessinée au centre de la table. Le MJ écr
 - Le MJ écrit au crayon graphite les faits et indices qu’il révèle, au bon TU. La timeline cachée reste sur une feuille distincte, hors de la vue des joueurs.
 - Chaque joueur choisit une couleur de base et inscrit ses initiales au départ de la Branch. Des couleurs secondaires sont possibles (par exemple bleu et jaune pour un même joueur) à condition d’identifier la Branch et de conserver sa légende. Le rouge, le bleu, le jaune et le graphite ne représentent aucune règle de résolution.
 - Tracez la Branch depuis le TU choisi jusqu’au Now ; notez les événements, les indices et les interventions sur cette Branch. Si elle reste ouverte ou échoue, conservez sa trace. Ne transférez un fait de Branch sur la Main Timeline qu’après validation du Merge par le MJ.
-- Notez les indices avec leur référence, leur TU et leur origine (Main ou ID de Branch). Distinguez les hypothèses des faits confirmés ; ne confondez pas un indice découvert avec une conclusion. Sur la fiche personnelle, notez les ressources, les objets acquis ou dépensés, les blessures et les indices.
+- Sur le plateau partagé, distinguez les hypothèses des faits confirmés. Les joueurs peuvent, de leur propre initiative, tenir des notes d’enquête ou une liste d’indices ; le système n’impose aucun registre d’indices. La fiche personnelle sert au suivi des ressources, de l’inventaire et des blessures.
 
-Le Quickstart PDF comprend des plateaux vierges à imprimer (Main Timeline partagée et timeline cachée du MJ, deux feuilles chacun) et une fiche de suivi des indices et de l’inventaire. Les repères et symboles de suivi sont des aides de jeu, pas de nouvelles règles.
+Le Quickstart PDF comprend des plateaux vierges à imprimer (Main Timeline partagée et timeline cachée du MJ, deux feuilles chacun) et un espace d’inventaire et de notes libres. Les repères et symboles de suivi sont des aides de jeu, pas de nouvelles règles.
 
 Elle peut prendre la forme :
 

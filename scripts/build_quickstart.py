@@ -640,7 +640,7 @@ class TimelinePanel(Flowable):
         c.drawString(0,14,foot);c.restoreState()
 
 def investigator_booklets(path,lang):
-    s=STR[lang]; en=lang=='en';sects=sheet_sections(path,lang); quick='quick-reference' if en else 'reference-rapide'; notes='notes'; branch='branched-timelines'; evidence='evidence-and-inventory' if en else 'indices-et-inventaire';
+    s=STR[lang]; en=lang=='en';sects=sheet_sections(path,lang); quick='quick-reference' if en else 'reference-rapide'; notes='notes'; branch='branched-timelines'; evidence='inventory-and-free-notes' if en else 'inventaire-et-notes-libres';
     # The reference belongs at the table, while the two-page personal sheet leaves room to write.
     out=[PageBreak(),heading('Table reference' if en else 'Mémo de table',2,'table-reference')]+sheet_flow(sects[quick],path,lang)
     out.append(PageBreak());out.append(heading(s['sheet'],2,'investigator-sheet'))
@@ -659,13 +659,15 @@ def investigator_booklets(path,lang):
                 dat=[[P(v or ' ','th' if i==0 else 'cell') for v in r] for i,r in enumerate(rows)]
                 tab=Table(dat,colWidths=[FW*c/sum(cols) for c in cols],rowHeights=[29]+[heights]*(len(dat)-1),hAlign='LEFT');tab.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),4),('RIGHTPADDING',(0,0),(-1,-1),3),('TOPPADDING',(0,0),(-1,-1),4),('BACKGROUND',(0,0),(-1,0),NAVY),('GRID',(0,1),(-1,-1),.3,LINE),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,PALE])]))
                 out.extend([tab,Spacer(1,5)])
-    out.extend([PageBreak(),heading('Evidence and inventory log' if en else 'Suivi des indices et de l’inventaire',2,'investigator-log'),P(escape(('Name' if en else 'Nom')+': __________________________________________'),'sheetbody')])
+    out.extend([PageBreak(),heading('Inventory and free notes' if en else 'Inventaire et notes libres',2,'investigator-log'),P(escape(('Name' if en else 'Nom')+': __________________________________________'),'sheetbody')])
     for e in sects[evidence]:
         if e.tag=='p':out.append(P(markup(e,path,lang),'sheetbody'))
         elif e.tag=='table':
             rows=[[markup(cell,path,lang) for cell in row.xpath('./th|./td')] for row in e.xpath('.//tr')];rows=[r for r in rows if r]
             dat=[[P(v or ' ','th' if i==0 else 'cell') for v in r] for i,r in enumerate(rows)]
             tab=Table(dat,colWidths=[FW*.40,FW*.25,FW*.35],rowHeights=[29]+[34]*(len(dat)-1),hAlign='LEFT');tab.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),5),('TOPPADDING',(0,0),(-1,-1),4),('BACKGROUND',(0,0),(-1,0),NAVY),('GRID',(0,1),(-1,-1),.3,LINE)]));out.extend([tab,Spacer(1,9)])
+    out.append(P('Free notes (optional)' if en else 'Notes libres (facultatives)','sheethead'))
+    blank=Table([[' '] for _ in range(8)],colWidths=[FW],rowHeights=[23]*8,hAlign='LEFT');blank.setStyle(TableStyle([('LINEBELOW',(0,0),(-1,-1),.3,LINE)]));out.append(blank)
     return out
 
 def make(lang,outdir):

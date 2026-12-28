@@ -111,18 +111,9 @@ resultat final < seuil : echec
 
 ---
 
-## Indices et inventaire
+## Inventaire et notes libres
 
-Notez le TU et la Main Timeline ou l’ID de Branch d’origine. Un indice ne constitue pas nécessairement un fait confirmé. Cochez confirmé seulement si le MJ l’établit. Gardez les notes confidentielles du personnage à part si nécessaire.
-
-| Indice / référence Evidence | TU / origine | Confirmé ? / notes |
-|---|---|---|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+Inventaire personnel et notes libres facultatives. Chaque joueur peut prendre des notes d’enquête à sa manière ; aucun registre d’indices n’est imposé.
 
 | Inventaire / objet | Quantité ou montant | Acquisition / usage / perte |
 |---|---|---|

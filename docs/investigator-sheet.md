@@ -111,18 +111,9 @@ final result < threshold: failure
 
 ---
 
-## Evidence and inventory
+## Inventory and free notes
 
-Record the source TU and Main Timeline or Branch ID. Evidence may be a clue, not a confirmed fact. Tick confirmed only when the GM establishes it. Keep confidential character notes separate when needed.
-
-| Evidence / clue reference | TU / origin | Confirmed? / notes |
-|---|---|---|
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+Personal inventory and optional free notes. A player may keep any investigative notes in their own format; there is no required evidence register.
 
 | Inventory / item | Quantity or amount | Acquired / used / lost |
 |---|---|---|
