@@ -56,3 +56,15 @@ French support page: [Support linguistique](./fr/support-linguistique.md).
 | [`docs/abacus/d20.md`](../docs/abacus/d20.md) | [`i18n/fr/abaques/d20.md`](../i18n/fr/abaques/d20.md) |
 
 For synchronization, compare both versions before merging a rules or scenario update. Translate approved French changes into English and retain compatible English explanations only when supported by the French rules. Resolve conflicts in favor of the French reference. Check formulas, numeric tables, worked examples and internal links against the shared rules. The two sets of generated Rewind Dice abaci must match.
+
+## Translation parity check (December 28, 2026)
+
+- All 27 documented French/English counterparts exist. The primary English documentation follows the French version of the game's concepts, rules and scenarios.
+- The 200 numbered entries in the temporal effects catalogue match in order, source references, frequency, and compatibility rating.
+- All six generated dice reference tables match in their 1,200 roll/distance cells: percentages and outcomes are identical.
+- All five scenarios have matching section and table structure, chronology, character and resource trackers, causal tables and walkthrough statistics. Their 128 branch/checkout/merge instructions match. Glass Fever Protocol's internal Time Unit references are mirrored.
+- The core rules, GM guide, quickstart and character sheet share the same final thresholds, dice and Mental Load formulas; the earlier numbering of the causal timeline has been corrected to Now = TU0.
+- English core rules retain practical reference sections (consequence and gain tables, fast combat and detailed Time Offender guidance) sourced from the French design notes, quickstart and GM guide; these are not divergent rules. English and French slide/video prompts are adapted only where the output language requires it.
+- 848 relative Markdown links and section-anchor references were checked against this document map, with no unresolved targets.
+
+This records the documentation comparison, not a claim that the game has been fully playtested. When modifying the French source, synchronize its English counterpart before publication. If the documents disagree, the French design reference takes precedence.
