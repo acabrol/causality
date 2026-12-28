@@ -11,7 +11,7 @@ Create a notebook dedicated to public-facing material and import these sources f
 3. The visual reference PDF, if available in your files, as a separate source.
 4. The Markdown visual style guide, if available as a separate document, as another source.
 
-**Do not import** the confidential appendix or GM preparation documents into a public presentation: they contain spoilers. The main NotebookLM source already introduces the scenario without revealing its solution.
+**Do not import** [the confidential appendix](./notebooklm-confidential-appendix.md) or GM preparation documents into a public presentation: they contain spoilers. The main NotebookLM source already introduces the scenario without revealing its solution.
 
 ### Visual direction in the repository
 
