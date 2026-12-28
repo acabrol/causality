@@ -2,6 +2,10 @@
 
 [English version](../../README.md)
 
+**[Télécharger le Quickstart PDF (français)](../../downloads/Causality-Quickstart-FR.pdf)** · **[Download the Quickstart PDF (English)](../../downloads/Causality-Quickstart-EN.pdf)**
+
+Le livret autonome réunit les règles, Protocole Fièvre de Verre (initiation et mode avancé), un sommaire cliquable, un abaque Rewind, une fiche Investigator et des cartes d’indices imprimables. Le scénario et les cartes d’indices contiennent des révélations réservées au MJ ; le briefing joueur et les fiches sont identifiés séparément.
+
 **Causality est un jeu de rôle coopératif d’enquête causale pour 2 à 5 joueurs et un maître de jeu.**
 
 Dans cet univers, **le temps n’existe pas** : nous percevons l’enchaînement cohérent des causalités, chaque événement étant la conséquence des précédents. Cet enchaînement peut être déroulé à l’inverse, à l’image d’un écoulement réversible dans un fluide visqueux.

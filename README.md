@@ -2,6 +2,10 @@
 
 [Version française — authoritative design reference](./i18n/fr/README.md)
 
+**[Download the Quickstart PDF (English)](./downloads/Causality-Quickstart-EN.pdf)** · **[Télécharger le Quickstart PDF (français)](./downloads/Causality-Quickstart-FR.pdf)**
+
+The standalone booklet includes the rules, Glass Fever Protocol (starter and advanced modes), a clickable contents page, a Rewind lookup, an Investigator sheet and printable evidence cards. The scenario and evidence cards contain GM-only spoilers. Player briefing and character sheets are marked separately.
+
 **Causality is a cooperative causal-investigation tabletop role-playing game for 2 to 5 players and one Game Master.**
 
 In this setting, **time does not exist**: we perceive coherent chains of causality, each event a consequence of those before it. A chain can be unwound, like reversible flow in a viscous fluid.
@@ -111,6 +115,10 @@ The complete English/French correspondence is listed in [Language Support](./i18
 ## Suggested GitHub Topics
 
 `tabletop-rpg`, `ttrpg`, `role-playing-game`, `narrative-game`, `investigation-game`, `storytelling`, `game-design`, `dice-system`, `cooperative-game`, `branching-timelines`, `causal-reasoning`, `mystery-game`
+
+## Build the Quickstart PDFs
+
+The Markdown files remain the sources. To regenerate both PDFs, install Python 3, `reportlab`, `lxml`, Pandoc and DejaVu Sans fonts; Graphviz and PyMuPDF render the causal dependency diagram. Run `python scripts/build_quickstart.py` from a checkout. The result is stored in `downloads/`.
 
 ## Contributing
 
