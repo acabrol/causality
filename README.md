@@ -6,7 +6,7 @@
 
 [Versioned PDF downloads (GitHub Releases)](https://github.com/acabrol/causality/releases)
 
-[Version française — authoritative design reference](./i18n/fr/README.md)
+[Version française — authoritative design reference](./i18n/fr/README.md) · [繁體中文（台灣）](./i18n/zh-TW/README.md)
 
 The standalone booklet includes the rules, Glass Fever Protocol (starter and advanced modes), a clickable contents page, all seven Mermaid diagrams rendered as readable vector graphics (hidden/visible timelines, shared board, turn, Main Timeline, causal graph and two GitGraphs), a Rewind lookup, an Investigator sheet, inventory and free notes, four printable blank timeline panels and printable evidence cards. The scenario and evidence cards contain GM-only spoilers. Player briefing and character sheets are marked separately.
 
@@ -97,6 +97,7 @@ Causality is inspired by [Continuum: Roleplaying in the Yet](http://www.aetherco
 - [NotebookLM discovery kit prompts](./docs/notebooklm-discovery-kit-prompts.md): prompts for the public-facing slide deck, teaser, and infographic.
 - [Language Support](./i18n/README.md): current multilingual structure.
 - [French Version](./i18n/fr/README.md): French documentation index and translations.
+- [Traditional Chinese Version](./i18n/zh-TW/README.md): Traditional Chinese (Taiwan) documentation index and translations.
 
 ## Document Correspondence
 

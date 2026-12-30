@@ -10,6 +10,7 @@ Currently supported languages:
 |---|---|---|
 | English | `/README.md`, `/docs/` | Primary public translation |
 | French | `/i18n/fr/` | Authoritative source for design and meaning |
+| Traditional Chinese (Taiwan) | `/i18n/zh-TW/` | Community translation of the English documents |
 
 French support page: [Support linguistique](./fr/support-linguistique.md).
 
@@ -56,7 +57,13 @@ French support page: [Support linguistique](./fr/support-linguistique.md).
 | [`docs/abacus/d12.md`](../docs/abacus/d12.md) | [`i18n/fr/abaques/d12.md`](../i18n/fr/abaques/d12.md) |
 | [`docs/abacus/d20.md`](../docs/abacus/d20.md) | [`i18n/fr/abaques/d20.md`](../i18n/fr/abaques/d20.md) |
 
-For synchronization, compare both versions before merging a rules or scenario update. Translate approved French changes into English and retain compatible English explanations only when supported by the French rules. Resolve conflicts in favor of the French reference. Check formulas, numeric tables, worked examples and internal links against the shared rules. The two sets of generated Rewind Dice abaci must match.
+For synchronization, compare both versions before merging a rules or scenario update. Translate approved French changes into English and retain compatible English explanations only when supported by the French rules. Resolve conflicts in favor of the French reference. Check formulas, numeric tables, worked examples and internal links against the shared rules. All sets of generated Rewind Dice abaci must match.
+
+### Traditional Chinese (Taiwan)
+
+Files under [`i18n/zh-TW/`](./zh-TW/README.md) keep the English file names: the root `README.md` and `CONTRIBUTING.md` are translated in the files of the same name, `docs/<name>.md` in `i18n/zh-TW/<name>.md`, and `docs/scenarios/` and `docs/abacus/` in the folders of the same name. The translation follows the English and French versions of December 29, 2026 (commit `e4ac2c3`); the French source prevails.
+
+Not translated: `docs/notebooklm-*.md`, `docs/presentation-source.md`, `docs/visual-style.md`, this page and the PDF editions.
 
 ## Translation parity check (December 28, 2026)
 

@@ -10,6 +10,7 @@ Langues actuellement supportees :
 |---|---|---|
 | Anglais | `/README.md`, `/docs/` | Traduction principale de diffusion |
 | Français | `/i18n/fr/` | Source de référence faisant foi |
+| Chinois traditionnel (Taïwan) | `/i18n/zh-TW/` | Traduction communautaire des documents anglais |
 
 ## Politique
 
