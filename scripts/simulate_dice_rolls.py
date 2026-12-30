@@ -31,6 +31,12 @@ OUTCOME_LABELS = {
         "partial failure": "echec partiel",
         "critical failure": "echec critique",
     },
+    "zh-TW": {
+        "critical success": "大成功",
+        "partial success": "部分成功",
+        "partial failure": "部分失敗",
+        "critical failure": "大失敗",
+    },
 }
 OUTCOME_TEXT_COLORS = {
     "critical failure": "#b42318",
@@ -185,6 +191,23 @@ def print_abacus(spec: RollSpec, language: str) -> None:
             ("50% <= r < 80%", OUTCOME_LABELS[language]["partial success"]),
             ("r >= 80%", OUTCOME_LABELS[language]["critical success"]),
         )
+    elif language == "zh-TW":
+        title = f"Rewind Dice 速查表 - d{spec.sides}"
+        intro = (
+            "跑團時用這一頁，照 Rewind 距離直接查出 Rewind Die 的結果。"
+        )
+        formula_label = "公式"
+        cell_label = "儲存格格式"
+        distance_header = "Rewind 距離（Time Unit）"
+        outcome_header = "結果"
+        range_header = "r 值"
+        cell_description = "`百分比<br>結果`"
+        ranges = (
+            ("r <= 20%", OUTCOME_LABELS[language]["critical failure"]),
+            ("20% < r < 50%", OUTCOME_LABELS[language]["partial failure"]),
+            ("50% <= r < 80%", OUTCOME_LABELS[language]["partial success"]),
+            ("r >= 80%", OUTCOME_LABELS[language]["critical success"]),
+        )
     else:
         title = f"Rewind Dice Abacus - d{spec.sides}"
         intro = (
@@ -208,9 +231,14 @@ def print_abacus(spec: RollSpec, language: str) -> None:
     print()
     print(intro)
     print()
-    print(f"**{formula_label}:** `r = (Rewind Die result / rewind distance) x 100`")
-    print()
-    print(f"**{cell_label}:** {cell_description}")
+    if language == "zh-TW":
+        print(f"**{formula_label}**：`r = (Rewind Die 點數 / Rewind 距離) x 100`")
+        print()
+        print(f"**{cell_label}**：{cell_description}")
+    else:
+        print(f"**{formula_label}:** `r = (Rewind Die result / rewind distance) x 100`")
+        print()
+        print(f"**{cell_label}:** {cell_description}")
     print()
     print(f"| {range_header} | {outcome_header} |")
     print("|---|---|")
@@ -312,13 +340,13 @@ def print_distribution(spec: RollSpec, trials: int, show_causality: bool, distan
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Simulate fair dice rolls for Causality playtests.")
-    parser.add_argument("roll", type=parse_roll_spec, help="Roll expression: d4, d6, d8, d10, d12, d20, 2d6, d%, d10%.")
+    parser.add_argument("roll", type=parse_roll_spec, help="Roll expression: d4, d6, d8, d10, d12, d20, 2d6, d%%, d10%%.")
     parser.add_argument("-n", "--times", type=int, default=1, help="Number of rolls to print.")
     parser.add_argument("--distribution", type=int, metavar="TRIALS", help="Run many trials and print observed distribution.")
     parser.add_argument("--causality", action="store_true", help="Show Causality Rewind Die outcome categories for one-die rolls.")
     parser.add_argument("--distance", type=int, help="Rewind distance in Time Units for Causality outcome categories.")
     parser.add_argument("--abacus", action="store_true", help="Print a deterministic Markdown Rewind Dice abacus for distances 1 to 20.")
-    parser.add_argument("--language", choices=("en", "fr"), default="en", help="Language for generated abacus labels.")
+    parser.add_argument("--language", choices=("en", "fr", "zh-TW"), default="en", help="Language for generated abacus labels.")
 
     args = parser.parse_args()
 
