@@ -312,7 +312,7 @@ def print_distribution(spec: RollSpec, trials: int, show_causality: bool, distan
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Simulate fair dice rolls for Causality playtests.")
-    parser.add_argument("roll", type=parse_roll_spec, help="Roll expression: d4, d6, d8, d10, d12, d20, 2d6, d%, d10%.")
+    parser.add_argument("roll", type=parse_roll_spec, help="Roll expression: d4, d6, d8, d10, d12, d20, 2d6, d%%, d10%%.")
     parser.add_argument("-n", "--times", type=int, default=1, help="Number of rolls to print.")
     parser.add_argument("--distribution", type=int, metavar="TRIALS", help="Run many trials and print observed distribution.")
     parser.add_argument("--causality", action="store_true", help="Show Causality Rewind Die outcome categories for one-die rolls.")
